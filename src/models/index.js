@@ -34,8 +34,10 @@ const Company = sequelize.define("Company", {
     name: DataTypes.STRING,
     address: DataTypes.STRING,
     phone: DataTypes.STRING,
+    mobileNumber: DataTypes.STRING,
     email: DataTypes.STRING,
-    taxNumber: DataTypes.STRING
+    taxNumber: DataTypes.STRING,
+    image: DataTypes.STRING
 }, {
     tableName: "companies"
 });
@@ -50,7 +52,8 @@ const Customer = sequelize.define("Customer", {
     name: DataTypes.STRING,
     email: DataTypes.STRING,
     phone: DataTypes.STRING,
-    address: DataTypes.STRING
+    address: DataTypes.STRING,
+    image: DataTypes.STRING
 }, {
     tableName: "customers"
 });

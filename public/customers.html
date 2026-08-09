@@ -102,6 +102,10 @@
             <label class="block text-sm font-medium text-slate-300 mb-1.5">Address</label>
             <textarea id="c-address" placeholder="123 Main St, City, Country" rows="2" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none"></textarea>
           </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1.5">Customer Image</label>
+            <input id="c-image" type="file" accept="image/*" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+          </div>
         </div>
         <p id="modal-err" class="text-rose-400 text-sm mt-3 hidden"></p>
         <div class="flex gap-3 justify-end mt-6">
@@ -176,7 +180,7 @@
     function openAddModal() {
       document.getElementById("modal-title").textContent = "Add Customer";
       document.getElementById("customer-id").value = "";
-      ["c-name","c-email","c-phone","c-address"].forEach(id => document.getElementById(id).value = "");
+      ["c-name","c-email","c-phone","c-address","c-image"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("modal-err").classList.add("hidden");
       openModal("customer-modal");
     }
@@ -192,6 +196,7 @@
       document.getElementById("c-email").value   = c.email   || "";
       document.getElementById("c-phone").value   = c.phone   || "";
       document.getElementById("c-address").value = c.address || "";
+      document.getElementById("c-image").value = "";
       document.getElementById("modal-err").classList.add("hidden");
       openModal("customer-modal");
     }
@@ -221,7 +226,17 @@
       errEl.classList.add("hidden");
       btn.disabled = true; sp.classList.remove("hidden");
 
-      const payload = { userId: parseInt(API.getUserId()||1), name, email, phone, address };
+      const payload = new FormData();
+      payload.append("userId", parseInt(API.getUserId() || 1));
+      payload.append("name", name);
+      payload.append("email", email);
+      payload.append("phone", phone);
+      payload.append("address", address);
+
+      const fileInput = document.getElementById("c-image");
+      if (fileInput.files.length > 0) {
+        payload.append("image", fileInput.files[0]);
+      }
       try {
         if (id) {
           await API.updateCustomer(id, payload);

@@ -2,7 +2,11 @@ const { Customer } = require("../models");
 
 exports.createCustomer = async (req, res) => {
   try {
-    const { userId, name, email, phone, address } = req.body;
+    let { userId, name, email, phone, address } = req.body;
+    let image = req.body.image;
+    if (req.file) {
+      image = "/uploads/" + req.file.filename;
+    }
 
     const customer = await Customer.create({
       userId,
@@ -10,6 +14,7 @@ exports.createCustomer = async (req, res) => {
       email,
       phone,
       address,
+      image,
     });
     res.status(201).json({
       message: "customer created successfully",
@@ -61,8 +66,18 @@ exports.updateCustomer = async (req, res) => {
       });
     }
 
-    const { name, email, phone, address } = req.body;
-    await customer.update({ name, email, phone, address });
+    let { name, email, phone, address } = req.body;
+    let image = req.body.image;
+    if (req.file) {
+      image = "/uploads/" + req.file.filename;
+    } else if (image === "null" || image === "") {
+      image = null;
+    }
+    
+    const updateData = { name, email, phone, address };
+    if (req.file || image !== undefined) updateData.image = image;
+    
+    await customer.update(updateData);
 
     res.json({
       message: "customer updated successfully",

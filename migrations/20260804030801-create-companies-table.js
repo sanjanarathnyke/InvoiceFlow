@@ -38,12 +38,22 @@ module.exports = {
         allowNull: true
       },
 
+      mobileNumber: {
+        type: Sequelize.STRING,
+        allowNull: true
+      },
+
       email: {
         type: Sequelize.STRING,
         allowNull: true
       },
 
       taxNumber: {
+        type: Sequelize.STRING,
+        allowNull: true
+      },
+
+      image: {
         type: Sequelize.STRING,
         allowNull: true
       },

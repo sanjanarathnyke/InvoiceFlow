@@ -8,9 +8,11 @@ const {
     updateCompany
 } = require("../controllers/companyController");
 
-route.post("/", createCompany);
+const upload = require("../middleware/upload");
+
+route.post("/", upload.single("image"), createCompany);
 route.get("/", getCompanies);
 route.get("/:id", getCompany);
-route.put("/:id", updateCompany);
+route.put("/:id", upload.single("image"), updateCompany);
 
 module.exports = route;

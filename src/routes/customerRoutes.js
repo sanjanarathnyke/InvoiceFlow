@@ -9,10 +9,12 @@ const {
   deleteCustomer,
 } = require("../controllers/customerController");
 
-router.post("/", createCustomer);
+const upload = require("../middleware/upload");
+
+router.post("/", upload.single("image"), createCustomer);
 router.get("/", getCustomers);
 router.get("/:id", getCustomer);
-router.put("/:id", updateCustomer);
+router.put("/:id", upload.single("image"), updateCustomer);
 router.delete("/:id", deleteCustomer);
 
 module.exports = router;

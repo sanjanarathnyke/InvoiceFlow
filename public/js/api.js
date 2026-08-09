@@ -22,7 +22,14 @@ const API = {
     const headers = { "Content-Type": "application/json" };
     if (auth && this.getToken()) headers["Authorization"] = `Bearer ${this.getToken()}`;
     const opts = { method, headers };
-    if (body) opts.body = JSON.stringify(body);
+    if (body) {
+      if (body instanceof FormData) {
+        delete headers["Content-Type"];
+        opts.body = body;
+      } else {
+        opts.body = JSON.stringify(body);
+      }
+    }
     const res = await fetch(BASE_URL + path, opts);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);

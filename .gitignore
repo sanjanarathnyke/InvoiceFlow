@@ -10,6 +10,9 @@ node_modules/
 *.log
 npm-debug.log*
 
+# Uploads
+public/uploads/
+
 # OS
 .DS_Store
 Thumbs.db
