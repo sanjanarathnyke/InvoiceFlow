@@ -5,29 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>InvoiceFlow – Payments</title>
   <meta name="description" content="View all payment records in InvoiceFlow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["ui-monospace","SFMono-Regular","Menlo","Consolas","monospace"]}}}}</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body{font-family:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;}
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .fade-up{animation:fadeUp .5s ease both;}
-    .card{background:rgba(30,41,59,.6);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.6);border-radius:1rem;}
-    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
+    .card{background:rgba(18, 18, 22, 0.75);backdrop-filter:blur(12px);border:1px solid rgba(39, 39, 42, 0.8);border-radius:1rem;}
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#27272a;border-radius:2px;}
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 flex">
   <div id="sidebar-placeholder"></div>
-  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
   <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
-    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80">
       <div class="flex items-center gap-4">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="text-xl font-bold text-white">Payments</h1>
-          <p class="text-slate-400 text-xs" id="payment-count">Loading…</p>
+          <h1 class="text-xl font-extrabold text-white tracking-tight">Payments</h1>
+          <p class="text-zinc-400 text-xs font-medium" id="payment-count">Loading…</p>
         </div>
       </div>
       <!-- Total collected badge -->
@@ -41,11 +59,11 @@
       <!-- Search -->
       <div class="mb-5 fade-up">
         <div class="relative max-w-sm">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </span>
           <input id="search-input" type="text" placeholder="Search by invoice or method…"
-            class="w-full bg-slate-800/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
         </div>
       </div>
 
@@ -54,22 +72,22 @@
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
-              <tr class="border-b border-slate-700/50">
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Invoice</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Date</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Amount</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Method</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Reference</th>
-                <th class="text-right px-6 py-3.5 text-slate-400 font-medium">Actions</th>
+              <tr class="border-b border-zinc-800/80 bg-zinc-900/40">
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Invoice</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Date</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Amount</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Method</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Reference</th>
+                <th class="text-right px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody id="payments-tbody"></tbody>
           </table>
         </div>
         <div id="empty-state" class="hidden text-center py-16">
-          <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-4 text-3xl">💳</div>
-          <p class="text-slate-400 text-base font-medium">No payments recorded</p>
-          <p class="text-slate-500 text-sm mt-1">Record payments from individual invoice pages</p>
+          <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-3xl">💳</div>
+          <p class="text-zinc-300 text-base font-semibold">No payments recorded</p>
+          <p class="text-zinc-500 text-sm mt-1">Record payments from individual invoice pages</p>
         </div>
       </div>
     </main>
@@ -109,22 +127,22 @@
       if (!data.length) { tbody.innerHTML=""; empty.classList.remove("hidden"); return; }
       empty.classList.add("hidden");
       tbody.innerHTML = data.map(p => `
-        <tr class="border-t border-slate-700/30 hover:bg-slate-800/40 transition-colors cursor-pointer" onclick="location.href='/invoice-detail.html?id=${p.invoiceId}'">
+        <tr class="border-t border-zinc-800/60 hover:bg-zinc-800/40 transition-colors cursor-pointer" onclick="location.href='/invoice-detail.html?id=${p.invoiceId}'">
           <td class="px-6 py-4">
-            <span class="text-indigo-400 font-semibold hover:text-indigo-300">Invoice #${p.invoiceId}</span>
+            <span class="text-white font-semibold hover:underline">Invoice #${p.invoiceId}</span>
           </td>
-          <td class="px-6 py-4 text-slate-400">${fmtDate(p.paymentDate)}</td>
+          <td class="px-6 py-4 text-zinc-400">${fmtDate(p.paymentDate)}</td>
           <td class="px-6 py-4 font-bold text-emerald-400">${fmtCurrency(p.amount)}</td>
           <td class="px-6 py-4">
-            <span class="inline-flex items-center gap-1.5 text-slate-300">
+            <span class="inline-flex items-center gap-1.5 text-zinc-300">
               <span>${methodIcon[p.method]||"🔁"}</span>
-              <span>${methodLabels[p.method]||p.method||"—"}</span>
+              <span class="font-medium">${methodLabels[p.method]||p.method||"—"}</span>
             </span>
           </td>
-          <td class="px-6 py-4 text-slate-400">${p.reference||"—"}</td>
+          <td class="px-6 py-4 text-zinc-400">${p.reference||"—"}</td>
           <td class="px-6 py-4" onclick="event.stopPropagation()">
             <div class="flex items-center justify-end">
-              <button onclick="deletePayment(${p.id})" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors" title="Delete">
+              <button onclick="deletePayment(${p.id})" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors cursor-pointer" title="Delete">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>

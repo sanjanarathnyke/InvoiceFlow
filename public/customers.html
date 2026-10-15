@@ -5,33 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>InvoiceFlow – Customers</title>
   <meta name="description" content="Manage your customers in InvoiceFlow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["ui-monospace","SFMono-Regular","Menlo","Consolas","monospace"]}}}}</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body{font-family:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;}
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .fade-up{animation:fadeUp .5s ease both;}
-    .card{background:rgba(30,41,59,.6);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.6);border-radius:1rem;}
-    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
-    input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #1e293b inset!important;-webkit-text-fill-color:#f8fafc!important;}
+    .card{background:rgba(18, 18, 22, 0.75);backdrop-filter:blur(12px);border:1px solid rgba(39, 39, 42, 0.8);border-radius:1rem;}
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#27272a;border-radius:2px;}
+    input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #121215 inset!important;-webkit-text-fill-color:#f4f4f5!important;}
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 flex">
   <div id="sidebar-placeholder"></div>
-  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
   <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
-    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80">
       <div class="flex items-center gap-4">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="text-xl font-bold text-white">Customers</h1>
-          <p class="text-slate-400 text-xs" id="customer-count">Loading…</p>
+          <h1 class="text-xl font-extrabold text-white tracking-tight">Customers</h1>
+          <p class="text-zinc-400 text-xs font-medium" id="customer-count">Loading…</p>
         </div>
       </div>
-      <button onclick="openModal('customer-modal')" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-medium shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all">
+      <button onclick="openModal('customer-modal')" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-zinc-950 text-sm font-semibold shadow-md hover:bg-zinc-200 active:scale-[0.98] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         Add Customer
       </button>
@@ -41,11 +59,11 @@
       <!-- Search -->
       <div class="mb-5 fade-up">
         <div class="relative max-w-sm">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </span>
           <input id="search-input" type="text" placeholder="Search customers…"
-            class="w-full bg-slate-800/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
         </div>
       </div>
 
@@ -54,32 +72,32 @@
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
-              <tr class="border-b border-slate-700/50">
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Name</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Email</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Phone</th>
-                <th class="text-left px-6 py-3.5 text-slate-400 font-medium">Address</th>
-                <th class="text-right px-6 py-3.5 text-slate-400 font-medium">Actions</th>
+              <tr class="border-b border-zinc-800/80 bg-zinc-900/40">
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Name</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Email</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Phone</th>
+                <th class="text-left px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Address</th>
+                <th class="text-right px-6 py-3.5 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody id="customers-tbody"></tbody>
           </table>
         </div>
         <div id="empty-state" class="hidden text-center py-16">
-          <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-4 text-3xl">👤</div>
-          <p class="text-slate-400 text-base font-medium">No customers yet</p>
-          <p class="text-slate-500 text-sm mt-1">Click "Add Customer" to get started</p>
+          <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-3xl">👤</div>
+          <p class="text-zinc-300 text-base font-semibold">No customers yet</p>
+          <p class="text-zinc-500 text-sm mt-1">Click "Add Customer" to get started</p>
         </div>
       </div>
     </main>
   </div>
 
   <!-- Add/Edit Modal -->
-  <div id="customer-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-7 max-w-md w-full mx-4 shadow-2xl">
+  <div id="customer-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+    <div class="bg-[#121215] border border-zinc-800 rounded-2xl p-7 max-w-md w-full mx-4 shadow-2xl shadow-black">
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-white font-bold text-lg" id="modal-title">Add Customer</h2>
-        <button onclick="closeModal('customer-modal')" class="text-slate-400 hover:text-white transition-colors p-1.5 hover:bg-slate-700 rounded-lg">
+        <button onclick="closeModal('customer-modal')" class="text-zinc-400 hover:text-white transition-colors p-1.5 hover:bg-zinc-800 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -87,32 +105,32 @@
         <input type="hidden" id="customer-id"/>
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1.5">Full Name *</label>
-            <input id="c-name" type="text" placeholder="Jane Doe" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Full Name *</label>
+            <input id="c-name" type="text" placeholder="Jane Doe" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
-            <input id="c-email" type="email" placeholder="jane@example.com" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Email</label>
+            <input id="c-email" type="email" placeholder="jane@example.com" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1.5">Phone</label>
-            <input id="c-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Phone</label>
+            <input id="c-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1.5">Address</label>
-            <textarea id="c-address" placeholder="123 Main St, City, Country" rows="2" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none"></textarea>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Address</label>
+            <textarea id="c-address" placeholder="123 Main St, City, Country" rows="2" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all resize-none"></textarea>
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-1.5">Customer Image</label>
-            <input id="c-image" type="file" accept="image/*" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Customer Image</label>
+            <input id="c-image" type="file" accept="image/*" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
           </div>
         </div>
         <p id="modal-err" class="text-rose-400 text-sm mt-3 hidden"></p>
         <div class="flex gap-3 justify-end mt-6">
-          <button type="button" onclick="closeModal('customer-modal')" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm transition-colors">Cancel</button>
-          <button type="submit" id="save-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-medium hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20 flex items-center gap-2">
+          <button type="button" onclick="closeModal('customer-modal')" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold transition-colors cursor-pointer">Cancel</button>
+          <button type="submit" id="save-btn" class="px-5 py-2.5 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md flex items-center gap-2 cursor-pointer">
             Save
-            <svg id="save-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
+            <svg id="save-spinner" class="hidden w-4 h-4 animate-spin text-zinc-900" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
           </button>
         </div>
       </form>
@@ -149,22 +167,22 @@
       if (!data.length) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
       empty.classList.add("hidden");
       tbody.innerHTML = data.map(c => `
-        <tr class="border-t border-slate-700/30 hover:bg-slate-800/40 transition-colors">
+        <tr class="border-t border-zinc-800/60 hover:bg-zinc-800/40 transition-colors">
           <td class="px-6 py-4">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">${(c.name||"?")[0].toUpperCase()}</div>
-              <span class="font-medium text-white">${c.name || "—"}</span>
+              <div class="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700/80 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">${(c.name||"?")[0].toUpperCase()}</div>
+              <span class="font-semibold text-white">${c.name || "—"}</span>
             </div>
           </td>
-          <td class="px-6 py-4 text-slate-300">${c.email || "—"}</td>
-          <td class="px-6 py-4 text-slate-300">${c.phone || "—"}</td>
-          <td class="px-6 py-4 text-slate-400 max-w-[180px] truncate" title="${c.address||""}">${c.address || "—"}</td>
+          <td class="px-6 py-4 text-zinc-300">${c.email || "—"}</td>
+          <td class="px-6 py-4 text-zinc-300">${c.phone || "—"}</td>
+          <td class="px-6 py-4 text-zinc-400 max-w-[180px] truncate" title="${c.address||""}">${c.address || "—"}</td>
           <td class="px-6 py-4">
             <div class="flex items-center justify-end gap-2">
-              <button onclick="editCustomer(${c.id})" class="p-2 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-indigo-400/10 transition-colors" title="Edit">
+              <button onclick="editCustomer(${c.id})" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors cursor-pointer" title="Edit">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
               </button>
-              <button onclick="deleteCustomer(${c.id}, '${(c.name||"").replace(/'/g,"")}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors" title="Delete">
+              <button onclick="deleteCustomer(${c.id}, '${(c.name||"").replace(/'/g,"")}')" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors cursor-pointer" title="Delete">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
@@ -184,7 +202,6 @@
       document.getElementById("modal-err").classList.add("hidden");
       openModal("customer-modal");
     }
-    // Rebind header button
     document.querySelector("button[onclick=\"openModal('customer-modal')\"]").onclick = openAddModal;
 
     function editCustomer(id) {

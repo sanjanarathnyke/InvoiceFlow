@@ -5,45 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>InvoiceFlow – Invoice Detail</title>
   <meta name="description" content="View and manage an invoice in InvoiceFlow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["ui-monospace","SFMono-Regular","Menlo","Consolas","monospace"]}}}}</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body{font-family:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;}
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .fade-up{animation:fadeUp .5s ease both;}
-    .card{background:rgba(30,41,59,.6);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.6);border-radius:1rem;}
+    .card{background:rgba(18, 18, 22, 0.75);backdrop-filter:blur(12px);border:1px solid rgba(39, 39, 42, 0.8);border-radius:1rem;}
     select,input{color-scheme:dark;}
-    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
+    select option { background: #121215; color: #f4f4f5; }
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#27272a;border-radius:2px;}
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 flex">
   <div id="sidebar-placeholder"></div>
-  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
   <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
-    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80">
       <div class="flex items-center gap-4">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="text-xl font-bold text-white" id="page-title">Invoice</h1>
-          <p class="text-slate-400 text-xs" id="page-sub">Loading…</p>
+          <h1 class="text-xl font-extrabold text-white tracking-tight" id="page-title">Invoice</h1>
+          <p class="text-zinc-400 text-xs font-medium" id="page-sub">Loading…</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="download-btn" onclick="downloadPdf()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-medium shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all">
+        <button id="download-btn" onclick="downloadPdf()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-zinc-950 text-sm font-semibold shadow-md hover:bg-zinc-200 active:scale-[0.98] transition-all cursor-pointer">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           Download PDF
         </button>
-        <a href="/invoices.html" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 text-sm transition-colors">← Back</a>
+        <a href="/invoices.html" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-medium transition-colors">← Back</a>
       </div>
     </header>
 
     <main class="flex-1 p-6 space-y-5 max-w-5xl mx-auto w-full">
       <div id="loading-state" class="card p-10 text-center fade-up">
-        <div class="inline-block w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p class="text-slate-400">Loading invoice…</p>
+        <div class="inline-block w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p class="text-zinc-400 font-medium">Loading invoice…</p>
       </div>
 
       <div id="invoice-content" class="hidden space-y-5">
@@ -52,17 +71,17 @@
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div class="flex items-center gap-3 mb-2">
-                <h2 class="text-2xl font-bold text-white" id="inv-number-display">—</h2>
+                <h2 class="text-2xl font-extrabold text-white tracking-tight" id="inv-number-display">—</h2>
                 <span id="inv-status-badge"></span>
               </div>
-              <div class="space-y-1 text-sm text-slate-400">
-                <p>Issue Date: <span class="text-slate-200" id="inv-issue-display">—</span></p>
-                <p>Due Date: <span class="text-slate-200" id="inv-due-display">—</span></p>
+              <div class="space-y-1 text-sm text-zinc-400 font-medium">
+                <p>Issue Date: <span class="text-zinc-200" id="inv-issue-display">—</span></p>
+                <p>Due Date: <span class="text-zinc-200" id="inv-due-display">—</span></p>
               </div>
             </div>
             <div class="text-right">
-              <p class="text-slate-400 text-sm mb-1">Total Amount</p>
-              <p class="text-4xl font-extrabold text-transparent bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text" id="inv-total-display">$0.00</p>
+              <p class="text-zinc-400 text-xs uppercase tracking-wider font-semibold mb-1">Total Amount</p>
+              <p class="text-4xl font-extrabold text-white tracking-tight" id="inv-total-display">$0.00</p>
             </div>
           </div>
         </div>
@@ -70,39 +89,39 @@
         <!-- Parties -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 fade-up" style="animation-delay:.05s">
           <div class="card p-5">
-            <p class="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-3">From (Company)</p>
-            <div id="company-info" class="space-y-0.5 text-sm text-slate-300">—</div>
+            <p class="text-zinc-500 text-xs uppercase tracking-wider font-semibold mb-3">From (Company)</p>
+            <div id="company-info" class="space-y-0.5 text-sm text-zinc-300">—</div>
           </div>
           <div class="card p-5">
-            <p class="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-3">Bill To (Customer)</p>
-            <div id="customer-info" class="space-y-0.5 text-sm text-slate-300">—</div>
+            <p class="text-zinc-500 text-xs uppercase tracking-wider font-semibold mb-3">Bill To (Customer)</p>
+            <div id="customer-info" class="space-y-0.5 text-sm text-zinc-300">—</div>
           </div>
         </div>
 
         <!-- Line items -->
         <div class="card fade-up" style="animation-delay:.1s">
-          <div class="px-5 py-4 border-b border-slate-700/50">
-            <h3 class="text-white font-semibold">Line Items</h3>
+          <div class="px-5 py-4 border-b border-zinc-800/80">
+            <h3 class="text-white font-bold text-base tracking-tight">Line Items</h3>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead>
-                <tr class="border-b border-slate-700/50">
-                  <th class="text-left px-5 py-3 text-slate-400 font-medium">Item</th>
-                  <th class="text-left px-5 py-3 text-slate-400 font-medium">Description</th>
-                  <th class="text-left px-5 py-3 text-slate-400 font-medium">Qty</th>
-                  <th class="text-left px-5 py-3 text-slate-400 font-medium">Unit Price</th>
-                  <th class="text-left px-5 py-3 text-slate-400 font-medium">Total</th>
+                <tr class="border-b border-zinc-800/80 bg-zinc-900/40">
+                  <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Item</th>
+                  <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Description</th>
+                  <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Qty</th>
+                  <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Unit Price</th>
+                  <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Total</th>
                 </tr>
               </thead>
               <tbody id="items-tbody"></tbody>
             </table>
           </div>
-          <div class="px-5 py-4 border-t border-slate-700/50 flex justify-end">
+          <div class="px-5 py-4 border-t border-zinc-800/80 flex justify-end">
             <div class="w-full max-w-xs space-y-2 text-sm">
-              <div class="flex justify-between"><span class="text-slate-400">Subtotal</span><span class="text-white" id="subtotal-display">$0.00</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Tax</span><span class="text-white" id="tax-display">$0.00</span></div>
-              <div class="flex justify-between text-base border-t border-slate-700 pt-2.5"><span class="text-white font-semibold">Total</span><span class="text-indigo-400 font-bold" id="total-display">$0.00</span></div>
+              <div class="flex justify-between"><span class="text-zinc-400">Subtotal</span><span class="text-white font-semibold" id="subtotal-display">$0.00</span></div>
+              <div class="flex justify-between"><span class="text-zinc-400">Tax</span><span class="text-white font-semibold" id="tax-display">$0.00</span></div>
+              <div class="flex justify-between text-base border-t border-zinc-800 pt-2.5"><span class="text-white font-bold">Total</span><span class="text-white font-extrabold text-xl" id="total-display">$0.00</span></div>
             </div>
           </div>
         </div>
@@ -110,24 +129,24 @@
         <!-- Status Update + Record Payment -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 fade-up" style="animation-delay:.15s">
           <div class="card p-5">
-            <h3 class="text-white font-semibold mb-4">Update Status</h3>
+            <h3 class="text-white font-bold text-base tracking-tight mb-4">Update Status</h3>
             <div class="flex gap-3">
-              <select id="status-select" class="flex-1 bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+              <select id="status-select" class="flex-1 bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all cursor-pointer">
                 <option value="draft">Draft</option>
                 <option value="pending">Pending</option>
                 <option value="paid">Paid</option>
                 <option value="overdue">Overdue</option>
                 <option value="cancelled">Cancelled</option>
               </select>
-              <button id="update-status-btn" onclick="updateStatus()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-medium hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20">Update</button>
+              <button id="update-status-btn" onclick="updateStatus()" class="px-5 py-2.5 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md cursor-pointer">Update</button>
             </div>
           </div>
           <div class="card p-5">
-            <h3 class="text-white font-semibold mb-4">Record Payment</h3>
+            <h3 class="text-white font-bold text-base tracking-tight mb-4">Record Payment</h3>
             <div class="space-y-3">
               <div class="grid grid-cols-2 gap-3">
-                <input id="pay-amount" type="number" min="0" step="0.01" placeholder="Amount" class="bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-                <select id="pay-method" class="bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+                <input id="pay-amount" type="number" min="0" step="0.01" placeholder="Amount" class="bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+                <select id="pay-method" class="bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all cursor-pointer">
                   <option value="cash">Cash</option>
                   <option value="bank_transfer">Bank Transfer</option>
                   <option value="credit_card">Credit Card</option>
@@ -135,20 +154,20 @@
                   <option value="other">Other</option>
                 </select>
               </div>
-              <input id="pay-ref" type="text" placeholder="Reference (optional)" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-              <input id="pay-date" type="date" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-              <button onclick="recordPayment()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition-colors">Record Payment</button>
+              <input id="pay-ref" type="text" placeholder="Reference (optional)" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+              <input id="pay-date" type="date" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+              <button onclick="recordPayment()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors cursor-pointer shadow-md">Record Payment</button>
             </div>
           </div>
         </div>
 
         <!-- Payments history -->
         <div class="card fade-up" style="animation-delay:.2s">
-          <div class="px-5 py-4 border-b border-slate-700/50">
-            <h3 class="text-white font-semibold">Payment History</h3>
+          <div class="px-5 py-4 border-b border-zinc-800/80">
+            <h3 class="text-white font-bold text-base tracking-tight">Payment History</h3>
           </div>
           <div id="payments-section">
-            <div class="px-5 py-10 text-center text-slate-500 text-sm">No payments recorded yet.</div>
+            <div class="px-5 py-10 text-center text-zinc-500 text-sm">No payments recorded yet.</div>
           </div>
         </div>
       </div>
@@ -186,84 +205,84 @@
       const cust  = inv.Customer  || {};
       const items = inv.InvoiceItems || [];
 
-      const statusColors = { paid:"#059669", pending:"#d97706", overdue:"#dc2626", draft:"#64748b", cancelled:"#ef4444" };
-      const statusBg     = { paid:"#d1fae5", pending:"#fef3c7", overdue:"#fee2e2", draft:"#f1f5f9", cancelled:"#fee2e2" };
+      const statusColors = { paid:"#059669", pending:"#d97706", overdue:"#dc2626", draft:"#71717a", cancelled:"#dc2626" };
+      const statusBg     = { paid:"#d1fae5", pending:"#fef3c7", overdue:"#fee2e2", draft:"#f4f4f5", cancelled:"#fee2e2" };
       const st  = (inv.status || "draft").toLowerCase();
-      const stC = statusColors[st] || "#64748b";
-      const stB = statusBg[st]     || "#f1f5f9";
+      const stC = statusColors[st] || "#71717a";
+      const stB = statusBg[st]     || "#f4f4f5";
 
       const fmt  = (v) => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(v)||0);
       const fmtD = (d) => d ? new Date(d).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}) : "—";
 
       const itemRows = items.length
         ? items.map((item, i) => `
-          <tr style="background:${i%2===0?"#f8fafc":"#ffffff"}">
-            <td style="padding:10px 14px;color:#1e293b;font-weight:500;border-bottom:1px solid #e2e8f0">${item.name||"—"}</td>
-            <td style="padding:10px 14px;color:#475569;border-bottom:1px solid #e2e8f0">${item.description||"—"}</td>
-            <td style="padding:10px 14px;color:#1e293b;text-align:center;border-bottom:1px solid #e2e8f0">${item.quantity}</td>
-            <td style="padding:10px 14px;color:#1e293b;text-align:right;border-bottom:1px solid #e2e8f0">${fmt(item.unitPrice)}</td>
-            <td style="padding:10px 14px;color:#1e293b;font-weight:600;text-align:right;border-bottom:1px solid #e2e8f0">${fmt(item.total)}</td>
+          <tr style="background:${i%2===0?"#fafafa":"#ffffff"}">
+            <td style="padding:10px 14px;color:#09090b;font-weight:600;border-bottom:1px solid #e4e4e7">${item.name||"—"}</td>
+            <td style="padding:10px 14px;color:#52525b;border-bottom:1px solid #e4e4e7">${item.description||"—"}</td>
+            <td style="padding:10px 14px;color:#09090b;text-align:center;border-bottom:1px solid #e4e4e7">${item.quantity}</td>
+            <td style="padding:10px 14px;color:#09090b;text-align:right;border-bottom:1px solid #e4e4e7">${fmt(item.unitPrice)}</td>
+            <td style="padding:10px 14px;color:#09090b;font-weight:700;text-align:right;border-bottom:1px solid #e4e4e7">${fmt(item.total)}</td>
           </tr>`).join("")
-        : `<tr><td colspan="5" style="padding:20px;text-align:center;color:#94a3b8">No line items.</td></tr>`;
+        : `<tr><td colspan="5" style="padding:20px;text-align:center;color:#a1a1aa">No line items.</td></tr>`;
 
       const coBlock = `
-        <p style="font-size:15px;font-weight:700;color:#1e293b;margin-bottom:4px">${co.name||"—"}</p>
-        ${co.address  ? `<p style="color:#475569;font-size:12px">${co.address}</p>`  : ""}
-        ${co.email    ? `<p style="color:#475569;font-size:12px">${co.email}</p>`    : ""}
-        ${co.phone    ? `<p style="color:#475569;font-size:12px">${co.phone}</p>`    : ""}
-        ${co.taxNumber? `<p style="color:#94a3b8;font-size:11px;margin-top:4px">Tax No: ${co.taxNumber}</p>` : ""}`;
+        <p style="font-size:15px;font-weight:700;color:#09090b;margin-bottom:4px">${co.name||"—"}</p>
+        ${co.address  ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${co.address}</p>`  : ""}
+        ${co.email    ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${co.email}</p>`    : ""}
+        ${co.phone    ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${co.phone}</p>`    : ""}
+        ${co.taxNumber? `<p style="color:#71717a;font-size:11px;margin-top:4px">Tax No: ${co.taxNumber}</p>` : ""}`;
 
       const custBlock = `
-        <p style="font-size:15px;font-weight:700;color:#1e293b;margin-bottom:4px">${cust.name||"—"}</p>
-        ${cust.address ? `<p style="color:#475569;font-size:12px">${cust.address}</p>` : ""}
-        ${cust.email   ? `<p style="color:#475569;font-size:12px">${cust.email}</p>`   : ""}
-        ${cust.phone   ? `<p style="color:#475569;font-size:12px">${cust.phone}</p>`   : ""}`;
+        <p style="font-size:15px;font-weight:700;color:#09090b;margin-bottom:4px">${cust.name||"—"}</p>
+        ${cust.address ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${cust.address}</p>` : ""}
+        ${cust.email   ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${cust.email}</p>`   : ""}
+        ${cust.phone   ? `<p style="color:#52525b;font-size:12px;margin:2px 0;">${cust.phone}</p>`   : ""}`;
 
       const generatedDate = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
       const invNum = inv.invoiceNumber || ("INV-" + inv.id);
 
       const htmlContent = `
-<div style="width:794px;padding:52px 60px;background:#ffffff;color:#1e293b;font-family:'ui-monospace','SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;line-height:1.6;box-sizing:border-box;">
+<div style="width:794px;padding:52px 60px;background:#ffffff;color:#09090b;font-family:'Plus Jakarta Sans',Inter,-apple-system,sans-serif;font-size:13px;line-height:1.6;box-sizing:border-box;">
 
   <!-- Branding + Invoice Header -->
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;padding-bottom:28px;border-bottom:3px solid #6366f1">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;padding-bottom:28px;border-bottom:2px solid #09090b">
     <div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:36px;height:36px;border-radius:10px;background:#09090b;display:flex;align-items:center;justify-content:center">
           <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
-        <span style="font-size:18px;font-weight:800;color:#1e293b;letter-spacing:-0.3px">InvoiceFlow</span>
+        <span style="font-size:18px;font-weight:800;color:#09090b;letter-spacing:-0.4px">InvoiceFlow</span>
       </div>
-      <h1 style="font-size:30px;font-weight:800;color:#1e293b;letter-spacing:-0.5px">${invNum}</h1>
-      <span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;background:${stB};color:${stC}">${inv.status || "draft"}</span>
+      <h1 style="font-size:28px;font-weight:800;color:#09090b;letter-spacing:-0.5px">${invNum}</h1>
+      <span style="display:inline-block;margin-top:8px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;background:${stB};color:${stC}">${inv.status || "draft"}</span>
     </div>
     <div style="text-align:right">
-      <p style="color:#94a3b8;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Total Due</p>
-      <p style="font-size:36px;font-weight:800;color:#6366f1">${fmt(inv.total)}</p>
-      <div style="margin-top:10px;font-size:12px;color:#64748b;line-height:1.8">
-        <p>Issued: <span style="color:#334155;font-weight:600">${fmtD(inv.issueDate)}</span></p>
-        <p>Due: <span style="color:#334155;font-weight:600">${fmtD(inv.dueDate)}</span></p>
+      <p style="color:#71717a;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Total Due</p>
+      <p style="font-size:36px;font-weight:800;color:#09090b;letter-spacing:-0.5px">${fmt(inv.total)}</p>
+      <div style="margin-top:10px;font-size:12px;color:#71717a;line-height:1.8">
+        <p>Issued: <span style="color:#09090b;font-weight:600">${fmtD(inv.issueDate)}</span></p>
+        <p>Due: <span style="color:#09090b;font-weight:600">${fmtD(inv.dueDate)}</span></p>
       </div>
     </div>
   </div>
 
   <!-- From / Bill To -->
   <div style="display:flex;justify-content:space-between;margin-bottom:36px">
-    <div style="width:48%;padding:20px;background:#f8fafc;border-radius:12px;border-left:4px solid #6366f1;box-sizing:border-box;">
-      <p style="font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">From</p>
+    <div style="width:48%;padding:20px;background:#fafafa;border-radius:12px;border-left:3px solid #09090b;box-sizing:border-box;">
+      <p style="font-size:10px;font-weight:700;color:#71717a;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">From</p>
       ${coBlock}
     </div>
-    <div style="width:48%;padding:20px;background:#f8fafc;border-radius:12px;border-left:4px solid #8b5cf6;box-sizing:border-box;">
-      <p style="font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Bill To</p>
+    <div style="width:48%;padding:20px;background:#fafafa;border-radius:12px;border-left:3px solid #71717a;box-sizing:border-box;">
+      <p style="font-size:10px;font-weight:700;color:#71717a;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Bill To</p>
       ${custBlock}
     </div>
   </div>
 
   <!-- Items -->
-  <p style="font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">Line Items</p>
-  <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;">
+  <p style="font-size:10px;font-weight:700;color:#71717a;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px">Line Items</p>
+  <table style="width:100%;border-collapse:collapse;border:1px solid #e4e4e7;border-radius:8px;overflow:hidden;">
     <thead>
-      <tr style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+      <tr style="background:#09090b;">
         <th style="padding:12px 14px;text-align:left;color:white;font-size:11px;font-weight:600;letter-spacing:0.5px">ITEM</th>
         <th style="padding:12px 14px;text-align:left;color:white;font-size:11px;font-weight:600;letter-spacing:0.5px">DESCRIPTION</th>
         <th style="padding:12px 14px;text-align:center;color:white;font-size:11px;font-weight:600;letter-spacing:0.5px">QTY</th>
@@ -277,25 +296,25 @@
   <!-- Totals -->
   <div style="display:flex;justify-content:flex-end;margin-top:24px">
     <div style="width:260px">
-      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e2e8f0">
-        <span style="color:#64748b;font-size:13px">Subtotal</span>
-        <span style="color:#1e293b;font-weight:500">${fmt(inv.subtotal)}</span>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e4e4e7">
+        <span style="color:#71717a;font-size:13px">Subtotal</span>
+        <span style="color:#09090b;font-weight:600">${fmt(inv.subtotal)}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e2e8f0">
-        <span style="color:#64748b;font-size:13px">Tax</span>
-        <span style="color:#1e293b;font-weight:500">${fmt(inv.tax)}</span>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e4e4e7">
+        <span style="color:#71717a;font-size:13px">Tax</span>
+        <span style="color:#09090b;font-weight:600">${fmt(inv.tax)}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;padding:14px 0;margin-top:4px">
-        <span style="color:#1e293b;font-size:16px;font-weight:700">Total</span>
-        <span style="color:#6366f1;font-size:20px;font-weight:800">${fmt(inv.total)}</span>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;margin-top:4px;border-top:2px solid #09090b">
+        <span style="color:#09090b;font-size:16px;font-weight:800">Total</span>
+        <span style="color:#09090b;font-size:20px;font-weight:800">${fmt(inv.total)}</span>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <div style="margin-top:52px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center">
-    <p style="color:#94a3b8;font-size:11px">Generated by <strong style="color:#6366f1">InvoiceFlow</strong> &middot; ${generatedDate}</p>
-    <p style="color:#94a3b8;font-size:11px">Thank you for choosing us!</p>
+  <div style="margin-top:52px;padding-top:20px;border-top:1px solid #e4e4e7;display:flex;justify-content:space-between;align-items:center">
+    <p style="color:#a1a1aa;font-size:11px">Generated by <strong style="color:#09090b">InvoiceFlow</strong> &middot; ${generatedDate}</p>
+    <p style="color:#a1a1aa;font-size:11px">Thank you for choosing us!</p>
   </div>
 </div>`;
 
@@ -346,35 +365,35 @@
 
         const co = inv.Company;
         document.getElementById("company-info").innerHTML = co
-          ? `<p class="font-semibold text-white">${co.name||"—"}</p>
+          ? `<p class="font-bold text-white text-base">${co.name||"—"}</p>
              <p>${co.address||"—"}</p><p>${co.email||""}</p><p>${co.phone||""}</p>`
           : "—";
 
         const cust = inv.Customer;
         document.getElementById("customer-info").innerHTML = cust
-          ? `<p class="font-semibold text-white">${cust.name||"—"}</p>
+          ? `<p class="font-bold text-white text-base">${cust.name||"—"}</p>
              <p>${cust.address||"—"}</p><p>${cust.email||""}</p><p>${cust.phone||""}</p>`
           : "—";
 
         const items = inv.InvoiceItems || [];
         const tbody = document.getElementById("items-tbody");
         if (!items.length) {
-          tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-slate-500">No line items.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-zinc-500 font-medium">No line items.</td></tr>`;
         } else {
           tbody.innerHTML = items.map(item => `
-            <tr class="border-t border-slate-700/30">
-              <td class="px-5 py-3.5 font-medium text-slate-200">${item.name||"—"}</td>
-              <td class="px-5 py-3.5 text-slate-400">${item.description||"—"}</td>
-              <td class="px-5 py-3.5 text-slate-300">${item.quantity}</td>
-              <td class="px-5 py-3.5 text-slate-300">${fmtCurrency(item.unitPrice)}</td>
-              <td class="px-5 py-3.5 text-emerald-400 font-semibold">${fmtCurrency(item.total)}</td>
+            <tr class="border-t border-zinc-800/60">
+              <td class="px-5 py-3.5 font-semibold text-white">${item.name||"—"}</td>
+              <td class="px-5 py-3.5 text-zinc-400">${item.description||"—"}</td>
+              <td class="px-5 py-3.5 text-zinc-300">${item.quantity}</td>
+              <td class="px-5 py-3.5 text-zinc-300 font-medium">${fmtCurrency(item.unitPrice)}</td>
+              <td class="px-5 py-3.5 text-emerald-400 font-bold">${fmtCurrency(item.total)}</td>
             </tr>`).join("");
         }
 
         await loadPayments();
       } catch(e) {
         showToast("Failed to load invoice: " + e.message, "error");
-        document.getElementById("loading-state").innerHTML = `<p class="text-rose-400 text-center">Failed to load invoice: ${e.message}</p>`;
+        document.getElementById("loading-state").innerHTML = `<p class="text-rose-400 text-center font-medium">Failed to load invoice: ${e.message}</p>`;
       }
     }
 
@@ -384,25 +403,25 @@
         const payments = (Array.isArray(all) ? all : []).filter(p => p.invoiceId == invoiceId);
         const sec = document.getElementById("payments-section");
         if (!payments.length) {
-          sec.innerHTML = `<div class="px-5 py-10 text-center text-slate-500 text-sm">No payments recorded yet.</div>`;
+          sec.innerHTML = `<div class="px-5 py-10 text-center text-zinc-500 text-sm">No payments recorded yet.</div>`;
           return;
         }
         sec.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-sm">
-          <thead><tr class="border-b border-slate-700/50">
-            <th class="text-left px-5 py-3 text-slate-400 font-medium">Date</th>
-            <th class="text-left px-5 py-3 text-slate-400 font-medium">Amount</th>
-            <th class="text-left px-5 py-3 text-slate-400 font-medium">Method</th>
-            <th class="text-left px-5 py-3 text-slate-400 font-medium">Reference</th>
-            <th class="text-right px-5 py-3 text-slate-400 font-medium">Action</th>
+          <thead><tr class="border-b border-zinc-800/80 bg-zinc-900/40">
+            <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Date</th>
+            <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Amount</th>
+            <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Method</th>
+            <th class="text-left px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Reference</th>
+            <th class="text-right px-5 py-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Action</th>
           </tr></thead>
           <tbody>${payments.map(p => `
-            <tr class="border-t border-slate-700/30 hover:bg-slate-800/40 transition-colors">
-              <td class="px-5 py-3.5 text-slate-400">${fmtDate(p.paymentDate)}</td>
-              <td class="px-5 py-3.5 font-semibold text-emerald-400">${fmtCurrency(p.amount)}</td>
-              <td class="px-5 py-3.5 text-slate-300 capitalize">${p.method||"—"}</td>
-              <td class="px-5 py-3.5 text-slate-400">${p.reference||"—"}</td>
+            <tr class="border-t border-zinc-800/60 hover:bg-zinc-800/40 transition-colors">
+              <td class="px-5 py-3.5 text-zinc-400">${fmtDate(p.paymentDate)}</td>
+              <td class="px-5 py-3.5 font-bold text-emerald-400">${fmtCurrency(p.amount)}</td>
+              <td class="px-5 py-3.5 text-zinc-300 capitalize">${p.method||"—"}</td>
+              <td class="px-5 py-3.5 text-zinc-400">${p.reference||"—"}</td>
               <td class="px-5 py-3.5 text-right">
-                <button onclick="deletePayment(${p.id})" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors">
+                <button onclick="deletePayment(${p.id})" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors cursor-pointer">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </td>

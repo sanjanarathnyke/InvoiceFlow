@@ -24,6 +24,7 @@ const productRoutes = require("./routes/productRoutes");
 const invoiceRoutes = require("./routes/invoiceRoutes");
 const invoiceItemRoutes = require("./routes/invoiceItemRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const letterheadRoutes = require("./routes/letterheadRoutes");
 
 app.use("/api/users", userRoutes);
 app.use("/api/companies",companyRoutes);
@@ -32,6 +33,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/invoices", invoiceRoutes);
 app.use("/api/invoice-items", invoiceItemRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/letterheads", letterheadRoutes);
 
 // Catch-all: serve index.html for non-API routes
 app.get("/", (req, res) => {

@@ -66,3 +66,15 @@ exports.updateCompany = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// Delete Company
+exports.deleteCompany = async (req, res) => {
+  try {
+    const company = await Company.findByPk(req.params.id);
+    if (!company) return res.status(404).json({ message: "Company not found" });
+    await company.destroy();
+    res.json({ message: "Company deleted" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};

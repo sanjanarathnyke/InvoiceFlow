@@ -125,6 +125,33 @@ const Payment = sequelize.define("Payment", {
     tableName: "payments"
 });
 
+const Letterhead = sequelize.define("Letterhead", {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true
+    },
+    userId: DataTypes.INTEGER,
+    companyId: DataTypes.INTEGER,
+    logo: DataTypes.STRING,
+    bannerImage: DataTypes.STRING,
+    tagline: DataTypes.STRING,
+    primaryColor: DataTypes.STRING,
+    secondaryColor: DataTypes.STRING,
+    layout: DataTypes.STRING,
+    showLogo: DataTypes.BOOLEAN,
+    showTaxNumber: DataTypes.BOOLEAN,
+    footerText: DataTypes.TEXT,
+    termsText: DataTypes.TEXT,
+    bankName: DataTypes.STRING,
+    bankAccountName: DataTypes.STRING,
+    bankAccountNumber: DataTypes.STRING,
+    bankIBAN: DataTypes.STRING,
+    bankSWIFT: DataTypes.STRING,
+    showBankDetails: DataTypes.BOOLEAN
+}, {
+    tableName: "letterheads"
+});
 
 // User -> Companies
 User.hasMany(Company, {
@@ -225,6 +252,13 @@ Payment.belongsTo(User, {
     foreignKey: "userId"
 });
 
+Letterhead.belongsTo(Company,{
+    foreignKey: "companyId"
+});
+
+Letterhead.belongsTo(User,{
+    foreignKey: "userId"
+});
 
 module.exports = {
     sequelize,
@@ -234,5 +268,6 @@ module.exports = {
     Product,
     Invoice,
     InvoiceItem,
-    Payment
+    Payment,
+    Letterhead
 };

@@ -5,33 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>InvoiceFlow – New Invoice</title>
   <meta name="description" content="Create a new invoice with line items in InvoiceFlow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["ui-monospace","SFMono-Regular","Menlo","Consolas","monospace"]}}}}</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body{font-family:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;}
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .fade-up{animation:fadeUp .5s ease both;}
-    .card{background:rgba(30,41,59,.6);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.6);border-radius:1rem;}
+    .card{background:rgba(18, 18, 22, 0.75);backdrop-filter:blur(12px);border:1px solid rgba(39, 39, 42, 0.8);border-radius:1rem;}
     select,input{color-scheme:dark;}
-    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
+    select option { background: #121215; color: #f4f4f5; }
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#27272a;border-radius:2px;}
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 flex">
   <div id="sidebar-placeholder"></div>
-  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
   <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
-    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80">
       <div class="flex items-center gap-4">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="text-xl font-bold text-white">New Invoice</h1>
-          <p class="text-slate-400 text-xs">Fill in the details below</p>
+          <h1 class="text-xl font-extrabold text-white tracking-tight">New Invoice</h1>
+          <p class="text-zinc-400 text-xs font-medium">Fill in the details below</p>
         </div>
       </div>
-      <a href="/invoices.html" class="text-slate-400 hover:text-white text-sm flex items-center gap-1 transition-colors">
+      <a href="/invoices.html" class="text-zinc-400 hover:text-white text-sm font-medium flex items-center gap-1 transition-colors">
         ← Back to Invoices
       </a>
     </header>
@@ -41,18 +60,18 @@
 
         <!-- Invoice Meta -->
         <div class="card p-6 fade-up">
-          <h2 class="text-white font-semibold text-base mb-5 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-indigo-500 text-white text-xs flex items-center justify-center font-bold">1</span>
+          <h2 class="text-white font-bold text-base tracking-tight mb-5 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs flex items-center justify-center font-bold">1</span>
             Invoice Details
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Invoice Number *</label>
-              <input id="inv-number" type="text" placeholder="INV-001" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Invoice Number *</label>
+              <input id="inv-number" type="text" placeholder="INV-001" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Status</label>
-              <select id="inv-status" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Status</label>
+              <select id="inv-status" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all cursor-pointer">
                 <option value="draft">Draft</option>
                 <option value="pending">Pending</option>
                 <option value="paid">Paid</option>
@@ -60,28 +79,28 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Issue Date *</label>
-              <input id="inv-issue" type="date" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Issue Date *</label>
+              <input id="inv-issue" type="date" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Due Date *</label>
-              <input id="inv-due" type="date" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Due Date *</label>
+              <input id="inv-due" type="date" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Customer *</label>
-              <select id="inv-customer" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Customer *</label>
+              <select id="inv-customer" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all cursor-pointer">
                 <option value="">— Select customer —</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Company *</label>
-              <select id="inv-company" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Company *</label>
+              <select id="inv-company" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all cursor-pointer">
                 <option value="">— Select company —</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-slate-300 mb-1.5">Tax (%)</label>
-              <input id="inv-tax" type="number" min="0" max="100" step="0.1" value="0" placeholder="0" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
+              <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Tax (%)</label>
+              <input id="inv-tax" type="number" min="0" max="100" step="0.1" value="0" placeholder="0" class="w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
             </div>
           </div>
         </div>
@@ -89,11 +108,11 @@
         <!-- Line Items -->
         <div class="card p-6 fade-up" style="animation-delay:.1s">
           <div class="flex items-center justify-between mb-5">
-            <h2 class="text-white font-semibold text-base flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-indigo-500 text-white text-xs flex items-center justify-center font-bold">2</span>
+            <h2 class="text-white font-bold text-base tracking-tight flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs flex items-center justify-center font-bold">2</span>
               Line Items
             </h2>
-            <button type="button" id="add-item-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-300 text-sm font-medium transition-colors">
+            <button type="button" id="add-item-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/60 text-zinc-200 text-sm font-semibold transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               Add Item
             </button>
@@ -102,32 +121,32 @@
           <div class="overflow-x-auto">
             <table class="w-full text-sm min-w-[600px]">
               <thead>
-                <tr class="border-b border-slate-700/50">
-                  <th class="text-left py-2.5 pr-3 text-slate-400 font-medium w-40">Product</th>
-                  <th class="text-left py-2.5 pr-3 text-slate-400 font-medium">Description</th>
-                  <th class="text-left py-2.5 pr-3 text-slate-400 font-medium w-20">Qty</th>
-                  <th class="text-left py-2.5 pr-3 text-slate-400 font-medium w-28">Unit Price</th>
-                  <th class="text-left py-2.5 pr-3 text-slate-400 font-medium w-28">Total</th>
+                <tr class="border-b border-zinc-800/80">
+                  <th class="text-left py-2.5 pr-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider w-40">Product</th>
+                  <th class="text-left py-2.5 pr-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider">Description</th>
+                  <th class="text-left py-2.5 pr-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider w-20">Qty</th>
+                  <th class="text-left py-2.5 pr-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider w-28">Unit Price</th>
+                  <th class="text-left py-2.5 pr-3 text-zinc-400 font-semibold text-xs uppercase tracking-wider w-28">Total</th>
                   <th class="w-10"></th>
                 </tr>
               </thead>
               <tbody id="items-tbody"></tbody>
             </table>
           </div>
-          <div id="no-items" class="text-center py-8 text-slate-500 text-sm">No items added yet. Click "Add Item" to add a line item.</div>
+          <div id="no-items" class="text-center py-8 text-zinc-500 text-sm">No items added yet. Click "Add Item" to add a line item.</div>
         </div>
 
         <!-- Summary -->
         <div class="card p-6 fade-up" style="animation-delay:.15s">
-          <h2 class="text-white font-semibold text-base mb-5 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-indigo-500 text-white text-xs flex items-center justify-center font-bold">3</span>
+          <h2 class="text-white font-bold text-base tracking-tight mb-5 flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs flex items-center justify-center font-bold">3</span>
             Summary
           </h2>
           <div class="flex justify-end">
             <div class="w-full max-w-xs space-y-3">
-              <div class="flex justify-between text-sm"><span class="text-slate-400">Subtotal</span><span class="text-white font-medium" id="sum-subtotal">$0.00</span></div>
-              <div class="flex justify-between text-sm"><span class="text-slate-400">Tax</span><span class="text-white font-medium" id="sum-tax">$0.00</span></div>
-              <div class="flex justify-between text-base border-t border-slate-700 pt-3"><span class="text-white font-semibold">Total</span><span class="text-indigo-400 font-bold text-lg" id="sum-total">$0.00</span></div>
+              <div class="flex justify-between text-sm"><span class="text-zinc-400">Subtotal</span><span class="text-white font-semibold" id="sum-subtotal">$0.00</span></div>
+              <div class="flex justify-between text-sm"><span class="text-zinc-400">Tax</span><span class="text-white font-semibold" id="sum-tax">$0.00</span></div>
+              <div class="flex justify-between text-base border-t border-zinc-800 pt-3"><span class="text-white font-bold">Total</span><span class="text-white font-extrabold text-xl" id="sum-total">$0.00</span></div>
             </div>
           </div>
         </div>
@@ -136,10 +155,10 @@
 
         <!-- Actions -->
         <div class="flex justify-end gap-3 fade-up" style="animation-delay:.2s">
-          <a href="/invoices.html" class="px-6 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium transition-colors">Cancel</a>
-          <button type="submit" id="create-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-semibold hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20 flex items-center gap-2">
+          <a href="/invoices.html" class="px-6 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold transition-colors">Cancel</a>
+          <button type="submit" id="create-btn" class="px-6 py-2.5 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md flex items-center gap-2 cursor-pointer">
             Create Invoice
-            <svg id="create-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
+            <svg id="create-spinner" class="hidden w-4 h-4 animate-spin text-zinc-900" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
           </button>
         </div>
       </form>
@@ -209,25 +228,25 @@
       const tbody = document.getElementById("items-tbody");
       document.getElementById("no-items").classList.toggle("hidden", lineItems.length > 0);
       tbody.innerHTML = lineItems.map(item => `
-        <tr id="item-row-${item.id}" class="border-t border-slate-700/30">
+        <tr id="item-row-${item.id}" class="border-t border-zinc-800/60">
           <td class="py-3 pr-3">
-            <select class="item-product w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all" onchange="onProductSelect(${item.id}, this.value)">
+            <select class="item-product w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400/40 transition-all cursor-pointer" onchange="onProductSelect(${item.id}, this.value)">
               <option value="">— Select —</option>
               ${products.map(p => `<option value="${p.id}" ${p.id==item.productId?"selected":""}>${p.name}</option>`).join("")}
             </select>
           </td>
           <td class="py-3 pr-3">
-            <input type="text" class="item-name w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all" placeholder="Item name" value="${item.name}" oninput="updateItem(${item.id},'name',this.value)"/>
+            <input type="text" class="item-name w-full bg-[#121215] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400/40 transition-all" placeholder="Item name" value="${item.name}" oninput="updateItem(${item.id},'name',this.value)"/>
           </td>
           <td class="py-3 pr-3">
-            <input type="number" class="item-qty w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all" min="1" value="${item.quantity}" oninput="updateItem(${item.id},'quantity',parseInt(this.value)||1)"/>
+            <input type="number" class="item-qty w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400/40 transition-all" min="1" value="${item.quantity}" oninput="updateItem(${item.id},'quantity',parseInt(this.value)||1)"/>
           </td>
           <td class="py-3 pr-3">
-            <input type="number" class="item-price w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all" min="0" step="0.01" value="${item.unitPrice}" oninput="updateItem(${item.id},'unitPrice',parseFloat(this.value)||0)"/>
+            <input type="number" class="item-price w-full bg-[#121215] border border-zinc-800 text-zinc-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-zinc-400/40 transition-all" min="0" step="0.01" value="${item.unitPrice}" oninput="updateItem(${item.id},'unitPrice',parseFloat(this.value)||0)"/>
           </td>
-          <td class="py-3 pr-3 text-emerald-400 font-semibold text-xs" id="item-total-${item.id}">${fmtCurrency(item.quantity * item.unitPrice)}</td>
+          <td class="py-3 pr-3 text-emerald-400 font-bold text-xs" id="item-total-${item.id}">${fmtCurrency(item.quantity * item.unitPrice)}</td>
           <td class="py-3">
-            <button type="button" onclick="removeItem(${item.id})" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-400/10 transition-colors">
+            <button type="button" onclick="removeItem(${item.id})" class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-400/10 transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </td>

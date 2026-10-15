@@ -93,6 +93,15 @@ const API = {
   getCompany(id)           { return this.get(`/companies/${id}`); },
   createCompany(data)      { return this.post("/companies", data); },
   updateCompany(id, data)  { return this.put(`/companies/${id}`, data); },
+  deleteCompany(id)        { return this.delete(`/companies/${id}`); },
+
+  // ── Letterhead ─────────────────────────────────────────────────────────────
+  getLetterheads()              { return this.get("/letterheads"); },
+  getLetterhead(id)             { return this.get(`/letterheads/${id}`); },
+  getLetterheadByCompany(id)    { return this.get(`/letterheads/company/${id}`); },
+  createLetterhead(data)        { return this.post("/letterheads", data); },
+  updateLetterhead(id, data)    { return this.put(`/letterheads/${id}`, data); },
+  deleteLetterhead(id)          { return this.delete(`/letterheads/${id}`); },
 };
 
 window.API = API;

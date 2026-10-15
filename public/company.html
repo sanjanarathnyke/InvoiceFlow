@@ -4,104 +4,123 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>InvoiceFlow – Company Settings</title>
-  <meta name="description" content="Manage your company profile in InvoiceFlow"/>
+  <meta name="description" content="Manage your companies in InvoiceFlow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["ui-monospace","SFMono-Regular","Menlo","Consolas","monospace"]}}}}</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body{font-family:"ui-monospace","SFMono-Regular",Menlo,Consolas,monospace;}
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     .fade-up{animation:fadeUp .5s ease both;}
-    .card{background:rgba(30,41,59,.6);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.6);border-radius:1rem;}
-    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
-    input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #1e293b inset!important;-webkit-text-fill-color:#f8fafc!important;}
+    .card{background:rgba(18, 18, 22, 0.75);backdrop-filter:blur(12px);border:1px solid rgba(39, 39, 42, 0.8);border-radius:1rem;}
+    .stat-card{transition:transform .2s, box-shadow .2s;}
+    .stat-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.6);}
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:#27272a;border-radius:2px;}
+    input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #121215 inset!important;-webkit-text-fill-color:#f4f4f5!important;}
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 flex">
   <div id="sidebar-placeholder"></div>
-  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 z-40 lg:hidden hidden" onclick="closeSidebar()"></div>
 
   <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
-    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80">
       <div class="flex items-center gap-4">
-        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div>
-          <h1 class="text-xl font-bold text-white">Company Settings</h1>
-          <p class="text-slate-400 text-xs">Manage your business profile</p>
+          <h1 class="text-xl font-extrabold text-white tracking-tight">Companies</h1>
+          <p class="text-zinc-400 text-xs font-medium" id="company-count">Loading…</p>
         </div>
       </div>
+      <button onclick="openAddModal()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-zinc-950 text-sm font-semibold shadow-md hover:bg-zinc-200 active:scale-[0.98] transition-all cursor-pointer">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Add Company
+      </button>
     </header>
 
-    <main class="flex-1 p-6 max-w-2xl mx-auto w-full">
-      <div id="loading-card" class="card p-10 text-center fade-up">
-        <div class="inline-block w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <p class="text-slate-400">Loading company…</p>
+    <main class="flex-1 p-6">
+      <div id="loading-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="card p-6 fade-up"><div class="h-12 w-12 rounded-xl bg-zinc-800/80 animate-pulse mb-4"></div><div class="h-4 bg-zinc-800/80 rounded animate-pulse w-3/4 mb-3"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-1/2 mb-5"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-full"></div></div>
+        <div class="card p-6 fade-up" style="animation-delay:.05s"><div class="h-12 w-12 rounded-xl bg-zinc-800/80 animate-pulse mb-4"></div><div class="h-4 bg-zinc-800/80 rounded animate-pulse w-3/4 mb-3"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-1/2 mb-5"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-full"></div></div>
+        <div class="card p-6 fade-up" style="animation-delay:.1s"><div class="h-12 w-12 rounded-xl bg-zinc-800/80 animate-pulse mb-4"></div><div class="h-4 bg-zinc-800/80 rounded animate-pulse w-3/4 mb-3"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-1/2 mb-5"></div><div class="h-3 bg-zinc-800/80 rounded animate-pulse w-full"></div></div>
       </div>
 
-      <div id="company-card" class="hidden">
-        <!-- Company avatar preview -->
-        <div class="card p-6 fade-up mb-5">
-          <div class="flex items-center gap-5">
-            <div id="company-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-3xl font-bold text-white shadow-lg shadow-indigo-500/20">?</div>
-            <div class="flex-1">
-              <h2 class="text-white font-bold text-xl" id="company-name-display">Your Company</h2>
-              <p class="text-slate-400 text-sm" id="company-email-display">—</p>
-            </div>
-            <button type="button" id="new-company-btn" onclick="resetCompanyForm()" class="hidden px-4 py-2 rounded-xl bg-slate-800/80 border border-slate-600/60 text-slate-200 text-sm font-semibold hover:bg-slate-700 hover:text-white transition-all flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              Create Company
-            </button>
-          </div>
-        </div>
+      <div id="companies-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
 
-        <!-- Form -->
-        <div class="card p-6 fade-up" style="animation-delay:.1s">
-          <h2 class="text-white font-semibold text-base mb-5">Company Information</h2>
-          <form id="company-form" novalidate>
-            <input type="hidden" id="company-id"/>
-            <div class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="sm:col-span-2">
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Company Name *</label>
-                  <input id="co-name" type="text" placeholder="Acme Corporation" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all" oninput="previewName(this.value)"/>
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
-                  <input id="co-email" type="email" placeholder="info@company.com" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all" oninput="previewEmail(this.value)"/>
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Phone</label>
-                  <input id="co-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Address</label>
-                  <textarea id="co-address" placeholder="123 Business Ave, Suite 100, City, Country" rows="2" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none"></textarea>
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Tax Number</label>
-                  <input id="co-tax" type="text" placeholder="VAT / GST / EIN number" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-slate-300 mb-1.5">Company Image</label>
-                  <input id="co-image" type="file" accept="image/*" class="w-full bg-slate-900/80 border border-slate-600/60 text-slate-100 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"/>
-                </div>
-              </div>
-
-              <p id="form-err" class="text-rose-400 text-sm hidden"></p>
-
-              <div class="flex gap-3 justify-end pt-2 border-t border-slate-700/50">
-                <button type="submit" id="save-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white text-sm font-semibold hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20 flex items-center gap-2">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span id="save-label">Save Changes</span>
-                  <svg id="save-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
+      <div id="empty-state" class="hidden text-center py-20">
+        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 text-3xl">🏢</div>
+        <p class="text-zinc-300 text-base font-semibold">No companies yet</p>
+        <p class="text-zinc-500 text-sm mt-1">Click "Add Company" to get started</p>
       </div>
     </main>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div id="company-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+    <div class="bg-[#121215] border border-zinc-800 rounded-2xl p-7 max-w-md w-full mx-4 shadow-2xl shadow-black max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-white font-bold text-lg" id="modal-title">Add Company</h2>
+        <button onclick="closeModal('company-modal')" class="text-zinc-400 hover:text-white transition-colors p-1.5 hover:bg-zinc-800 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="company-form" novalidate>
+        <input type="hidden" id="company-id"/>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Company Name *</label>
+            <input id="co-name" type="text" placeholder="Acme Corporation" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Email</label>
+            <input id="co-email" type="email" placeholder="info@company.com" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Phone</label>
+            <input id="co-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Address</label>
+            <textarea id="co-address" placeholder="123 Business Ave, Suite 100, City, Country" rows="2" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Tax Number</label>
+            <input id="co-tax" type="text" placeholder="VAT / GST / EIN number" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">Company Image</label>
+            <input id="co-image" type="file" accept="image/*" class="w-full bg-[#09090b] border border-zinc-800 text-zinc-100 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400/30 focus:border-zinc-500 transition-all"/>
+          </div>
+        </div>
+        <p id="modal-err" class="text-rose-400 text-sm mt-3 hidden"></p>
+        <div class="flex gap-3 justify-end mt-6">
+          <button type="button" onclick="closeModal('company-modal')" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold transition-colors cursor-pointer">Cancel</button>
+          <button type="submit" id="save-btn" class="px-5 py-2.5 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-md flex items-center gap-2 cursor-pointer">
+            Save
+            <svg id="save-spinner" class="hidden w-4 h-4 animate-spin text-zinc-900" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="/js/api.js"></script>
@@ -117,61 +136,98 @@
     function toggleSidebar(){document.getElementById("sidebar")?.classList.toggle("-translate-x-full");document.getElementById("sidebar-overlay")?.classList.toggle("hidden");}
     function closeSidebar(){document.getElementById("sidebar")?.classList.add("-translate-x-full");document.getElementById("sidebar-overlay")?.classList.add("hidden");}
 
-    function previewName(val) {
-      document.getElementById("company-name-display").textContent = val || "Your Company";
-      document.getElementById("company-avatar").textContent = (val||"?")[0].toUpperCase();
-    }
-    function previewEmail(val) {
-      document.getElementById("company-email-display").textContent = val || "—";
+    let allCompanies = [];
+
+    async function loadCompanies() {
+      document.getElementById("loading-grid").classList.remove("hidden");
+      document.getElementById("companies-grid").classList.add("hidden");
+      document.getElementById("empty-state").classList.add("hidden");
+      try {
+        allCompanies = await API.getCompanies();
+        const list = Array.isArray(allCompanies) ? allCompanies : [];
+        renderCards(list);
+      } catch(e) {
+        showToast("Failed to load companies: " + e.message, "error");
+      } finally {
+        document.getElementById("loading-grid").classList.add("hidden");
+      }
     }
 
-    function resetCompanyForm() {
-      existingCompany = null;
+    function renderCards(data) {
+      const grid = document.getElementById("companies-grid");
+      const empty = document.getElementById("empty-state");
+      document.getElementById("company-count").textContent = `${data.length} compan${data.length === 1 ? "y" : "ies"}`;
+      if (!data.length) { grid.classList.add("hidden"); empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+      grid.innerHTML = data.map(c => {
+        const avatar = c.image
+          ? `<img src="${c.image}" alt="${c.name}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0"/>`
+          : `<div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700/80 flex items-center justify-center text-lg font-bold text-white flex-shrink-0">${(c.name||"?")[0].toUpperCase()}</div>`;
+        return `
+          <div class="card stat-card p-6 fade-up">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                ${avatar}
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/60">Company</span>
+              </div>
+              <div class="flex gap-1">
+                <button onclick="editCompany(${c.id})" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors cursor-pointer" title="Edit">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </button>
+                <button onclick="deleteCompany(${c.id}, '${(c.name||"").replace(/'/g,"")}')" class="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors cursor-pointer" title="Delete">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="text-white font-bold text-base truncate" title="${c.name||""}">${c.name || "Untitled Company"}</p>
+            <p class="text-zinc-400 text-sm truncate" title="${c.email||""}">${c.email || "—"}</p>
+            <div class="mt-4 pt-4 border-t border-zinc-800/80 space-y-1.5 text-sm text-zinc-400">
+              <div class="flex items-center gap-2">
+                <span class="text-zinc-500 w-4 text-center">☎</span>
+                <span class="truncate">${c.phone || "—"}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-zinc-500 w-4 text-center">◈</span>
+                <span class="truncate">${c.taxNumber || "No tax number"}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openAddModal() {
+      document.getElementById("modal-title").textContent = "Add Company";
       document.getElementById("company-id").value = "";
-      document.getElementById("co-name").value = "";
-      document.getElementById("co-email").value = "";
-      document.getElementById("co-phone").value = "";
-      document.getElementById("co-address").value = "";
-      document.getElementById("co-tax").value = "";
-      document.getElementById("co-image").value = "";
-      document.getElementById("form-err").classList.add("hidden");
-      document.getElementById("save-label").textContent = "Create Company";
-      document.getElementById("new-company-btn").classList.add("hidden");
-      previewName("");
-      previewEmail("");
+      ["co-name","co-email","co-phone","co-address","co-tax","co-image"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("modal-err").classList.add("hidden");
+      openModal("company-modal");
       document.getElementById("co-name").focus();
     }
 
-    let existingCompany = null;
+    function editCompany(id) {
+      const c = allCompanies.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("modal-title").textContent = "Edit Company";
+      document.getElementById("company-id").value = id;
+      document.getElementById("co-name").value    = c.name    || "";
+      document.getElementById("co-email").value   = c.email   || "";
+      document.getElementById("co-phone").value   = c.phone   || "";
+      document.getElementById("co-address").value = c.address || "";
+      document.getElementById("co-tax").value     = c.taxNumber || "";
+      document.getElementById("co-image").value = "";
+      document.getElementById("modal-err").classList.add("hidden");
+      openModal("company-modal");
+    }
 
-    async function loadCompany() {
+    async function deleteCompany(id, name) {
+      const ok = await confirmDelete(`Delete company "${name}"? This action cannot be undone.`);
+      if (!ok) return;
       try {
-        const companies = await API.getCompanies();
-        const list = Array.isArray(companies) ? companies : [];
-        existingCompany = list.find(c => String(c.userId) === String(API.getUserId())) || list[0] || null;
-
-        document.getElementById("loading-card").classList.add("hidden");
-        document.getElementById("company-card").classList.remove("hidden");
-
-        if (existingCompany) {
-          document.getElementById("company-id").value = existingCompany.id;
-          document.getElementById("co-name").value    = existingCompany.name || "";
-          document.getElementById("co-email").value   = existingCompany.email || "";
-          document.getElementById("co-phone").value   = existingCompany.phone || "";
-          document.getElementById("co-address").value = existingCompany.address || "";
-          document.getElementById("co-tax").value     = existingCompany.taxNumber || "";
-          previewName(existingCompany.name);
-          previewEmail(existingCompany.email);
-          document.getElementById("save-label").textContent = "Save Changes";
-          document.getElementById("new-company-btn").classList.remove("hidden");
-        } else {
-          document.getElementById("save-label").textContent = "Create Company";
-          document.getElementById("new-company-btn").classList.add("hidden");
-        }
-      } catch(e) {
-        showToast("Failed to load company: " + e.message, "error");
-        document.getElementById("loading-card").innerHTML = `<p class="text-rose-400">Failed to load: ${e.message}</p>`;
-      }
+        await API.deleteCompany(id);
+        showToast("Company deleted.", "success");
+        loadCompanies();
+      } catch(e) { showToast("Delete failed: " + e.message, "error"); }
     }
 
     document.getElementById("company-form").addEventListener("submit", async e => {
@@ -182,13 +238,13 @@
       const phone    = document.getElementById("co-phone").value.trim();
       const address  = document.getElementById("co-address").value.trim();
       const taxNumber = document.getElementById("co-tax").value.trim();
-      const errEl    = document.getElementById("form-err");
+      const errEl    = document.getElementById("modal-err");
       const btn      = document.getElementById("save-btn");
       const sp       = document.getElementById("save-spinner");
 
-      if (!name) { errEl.textContent="Company name is required."; errEl.classList.remove("hidden"); return; }
+      if (!name) { errEl.textContent = "Company name is required."; errEl.classList.remove("hidden"); return; }
       errEl.classList.add("hidden");
-      btn.disabled=true; sp.classList.remove("hidden");
+      btn.disabled = true; sp.classList.remove("hidden");
 
       const payload = new FormData();
       payload.append("userId", parseInt(API.getUserId() || 1));
@@ -197,7 +253,7 @@
       payload.append("phone", phone);
       payload.append("address", address);
       payload.append("taxNumber", taxNumber);
-      
+
       const fileInput = document.getElementById("co-image");
       if (fileInput.files.length > 0) {
         payload.append("image", fileInput.files[0]);
@@ -207,22 +263,18 @@
           await API.updateCompany(id, payload);
           showToast("Company updated!", "success");
         } else {
-          const result = await API.createCompany(payload);
-          const newId = result.company?.id || result.id;
-          if (newId) document.getElementById("company-id").value = newId;
-          document.getElementById("save-label").textContent = "Save Changes";
-          document.getElementById("new-company-btn").classList.remove("hidden");
-          previewName(name);
-          previewEmail(email);
-          showToast("Company created!", "success");
+          await API.createCompany(payload);
+          showToast("Company added!", "success");
         }
+        closeModal("company-modal");
+        loadCompanies();
       } catch(err) {
         errEl.textContent = err.message || "Save failed.";
         errEl.classList.remove("hidden");
-      } finally { btn.disabled=false; sp.classList.add("hidden"); }
+      } finally { btn.disabled = false; sp.classList.add("hidden"); }
     });
 
-    loadCompany();
+    loadCompanies();
   </script>
 </body>
 </html>
