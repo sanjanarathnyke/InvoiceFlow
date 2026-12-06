@@ -44,6 +44,12 @@ exports.register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email, and password are required",
+      });
+    }
+
     const existingUser = await User.findOne({
       where: {
         email,
@@ -52,7 +58,7 @@ exports.register = async (req, res) => {
 
     if (existingUser) {
       return res.status(400).json({
-        message: "email already exisits",
+        message: "Email already exists",
       });
     }
 
@@ -64,12 +70,12 @@ exports.register = async (req, res) => {
       password: hashedPassword,
     });
     res.status(201).json({
-      message: "user registered successfully",
-      user,
+      message: "User registered successfully",
+      user: { id: user.id, name: user.name, email: user.email },
     });
   } catch (error) {
     res.status(500).json({
-      message: "internal server error",
+      message: "Internal server error",
       error: error.message,
     });
   }

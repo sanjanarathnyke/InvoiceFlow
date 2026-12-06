@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --canvas: #FDF6E3;
+  --background: #FFFFFF;
+  --secondary-background: #FFFDF7;
+  --foreground: #000000;
+  --main-foreground: #000000;
+  --main: #FFDC58;
+  --secondary-accent: #7DF9FF;
+  --border: #000000;
+  --ring: #000000;
+  --overlay: rgba(0, 0, 0, 0.75);
+  --shadow: none;
+  --radius: 5px;
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-canvas: var(--canvas);
+  --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-main-foreground: var(--main-foreground);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+
+  --spacing-boxShadowX: 0px;
+  --spacing-boxShadowY: 0px;
+  --spacing-reverseBoxShadowX: 0px;
+  --spacing-reverseBoxShadowY: 0px;
+
+  --radius-base: 5px;
+  --shadow-shadow: var(--shadow);
+
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  --font-weight-base: 500;
+  --font-weight-heading: 700;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Thick accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+}
+
+/* Form error border helper */
+.field-error {
+  border-color: #DC2626 !important;
+}
+
+/* Print styles: clean client-facing invoice output without app shell or neobrutalism */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #09090b !important;
+  }
+
+  .no-print,
+  .toaster,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
