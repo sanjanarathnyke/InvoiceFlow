@@ -27,7 +27,7 @@ import {
   toISODateString,
 } from "@/lib/invoice";
 import { downloadInvoicePdf } from "@/lib/invoice/pdf";
-import type { Invoice, Payment } from "@/types";
+import type { Invoice, Letterhead, Payment } from "@/types";
 import { AppShell } from "@/components/layout/AppShell";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { ConfirmDeleteDialog } from "@/components/shared/ConfirmDeleteDialog";
@@ -73,6 +73,7 @@ export default function InvoiceDetailPage() {
   const invoiceId = params?.id;
 
   const [invoice, setInvoice] = React.useState<Invoice | null>(null);
+  const [letterhead, setLetterhead] = React.useState<Letterhead | null>(null);
   const [payments, setPayments] = React.useState<Payment[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
@@ -123,7 +124,13 @@ export default function InvoiceDetailPage() {
         const inv = await API.getInvoice(invoiceId);
         setInvoice(inv);
         setStatusValue((inv.status || "draft").toLowerCase());
-        await loadPayments();
+        const [lh] = await Promise.all([
+          inv.companyId
+            ? API.getLetterheadByCompany(inv.companyId).catch(() => null)
+            : Promise.resolve(null),
+          loadPayments(),
+        ]);
+        setLetterhead(lh);
       } catch (err) {
         const msg =
           err instanceof Error ? err.message : "Failed to load invoice.";
@@ -210,7 +217,7 @@ export default function InvoiceDetailPage() {
     if (!invoice) return;
     setDownloadingPdf(true);
     try {
-      await downloadInvoicePdf(invoice);
+      await downloadInvoicePdf(invoice, letterhead);
       toast.success("PDF downloaded successfully!");
     } catch (err) {
       toast.error(
@@ -295,7 +302,7 @@ export default function InvoiceDetailPage() {
         <>
           {/* Print-only clean client-facing invoice */}
           <div className="hidden print:block">
-            <InvoicePrintPreview invoice={invoice} />
+            <InvoicePrintPreview invoice={invoice} letterhead={letterhead} />
           </div>
 
           {/* Interactive Screen UI */}
@@ -313,7 +320,7 @@ export default function InvoiceDetailPage() {
               </TabsList>
 
               <TabsContent value="preview" className="mt-0">
-                <InvoicePrintPreview invoice={invoice} />
+                <InvoicePrintPreview invoice={invoice} letterhead={letterhead} />
               </TabsContent>
 
               <TabsContent value="manage" className="mt-0 space-y-6">

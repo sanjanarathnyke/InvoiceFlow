@@ -35,9 +35,9 @@ app.use("/api/invoice-items", invoiceItemRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/letterheads", letterheadRoutes);
 
-// Catch-all: serve index.html for non-API routes
+// Redirect root requests to the Next.js frontend
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../public/index.html"));
+  res.redirect(process.env.FRONTEND_URL || "http://localhost:3001");
 });
 
 module.exports = app;

@@ -116,7 +116,12 @@ export default function InvoicesPage() {
     const toastId = toast.loading("Preparing PDF…");
     try {
       const fullInvoice = await API.getInvoice(id);
-      await downloadInvoicePdf(fullInvoice);
+      const letterhead = fullInvoice.companyId
+        ? await API.getLetterheadByCompany(fullInvoice.companyId).catch(
+            () => null
+          )
+        : null;
+      await downloadInvoicePdf(fullInvoice, letterhead);
       toast.success("Invoice PDF downloaded!", { id: toastId });
     } catch (err) {
       toast.error(
