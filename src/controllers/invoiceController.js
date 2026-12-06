@@ -128,6 +128,7 @@ exports.updateInvoice = async (req, res) => {
       subtotal,
       tax,
       total,
+      items,
     } = req.body;
 
     await invoice.update({
@@ -141,6 +142,22 @@ exports.updateInvoice = async (req, res) => {
       tax,
       total,
     });
+
+    if (Array.isArray(items)) {
+      await InvoiceItem.destroy({ where: { invoiceId: invoice.id } });
+      if (items.length > 0) {
+        const invoiceItems = items.map((item) => ({
+          invoiceId: invoice.id,
+          productId: item.productId || null,
+          name: item.name,
+          description: item.description || null,
+          quantity: item.quantity,
+          unitPrice: parseFloat(item.unitPrice),
+          total: item.quantity * parseFloat(item.unitPrice),
+        }));
+        await InvoiceItem.bulkCreate(invoiceItems);
+      }
+    }
 
     res.status(200).json({
       message: "Invoice updated successfully",

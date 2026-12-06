@@ -9,6 +9,7 @@ import { z } from "zod";
 import {
   ArrowLeft,
   Download,
+  Pencil,
   Printer,
   Trash2,
   Loader2,
@@ -244,6 +245,15 @@ export default function InvoiceDetailPage() {
         <div className="flex items-center gap-2">
           {invoice && (
             <>
+              <Button
+                variant="neutral"
+                size="sm"
+                render={<Link href={`/invoices/${invoice.id}/edit`} />}
+                nativeButton={false}
+              >
+                <Pencil className="size-4" />
+                <span className="hidden sm:inline">Edit</span>
+              </Button>
               <Button
                 type="button"
                 variant="neutral"

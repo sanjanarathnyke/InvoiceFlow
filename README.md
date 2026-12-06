@@ -1,57 +1,67 @@
-# 🧾 InvoiceFlow
+# InvoiceFlow
 
-A lightweight, full-stack **invoice management** web application — register users, manage customers, products, and companies, build invoices with line items, track payments, and export your invoices as PDFs.
+A full-stack invoice management web application built with a **Node.js + Express + MySQL** backend and a **Next.js + TypeScript + neobrutalism.dev** frontend. Manage companies, letterheads, customers, products, invoices, and payments, and export clean client-ready invoice PDFs.
 
-> **Note:** This is an **MVP** built to showcase full-stack development patterns. It is intended for local use and learning purposes and is **not hardened for production** (e.g. no auth-rate limiting, no HTTPS, static secret fallback).
+> **Note:** This project is built for local use and learning purposes and is not hardened for production deployment.
 
----
+![InvoiceFlow Dashboard](image.png)
 
-## ✨ Features
+## Features
 
-- **Authentication & Authorization** — JWT-based login/register with `bcrypt` password hashing.
-- **Company profile** — store your business details (name, email, phone, address, tax number) and create/edit your company record.
-- **Customers** — manage customer records with contact details.
-- **Products** — maintain a product catalog with pricing and descriptions.
-- **Invoices** — create invoices with multiple line items, auto-calculated subtotal/tax/total, and status tracking (`draft`, `pending`, `paid`, `overdue`, `cancelled`).
-- **Payments** — record payments against invoices and view payment history.
-- **PDF Export** — download any invoice as a clean, formatted PDF.
-- **Responsive Dashboard UI** — modern dark-themed UI styled with Tailwind CSS.
+- **Authentication** — JWT login and registration with `bcrypt` password hashing.
+- **Dashboard** — Revenue summary, invoice/customer counts, recent invoices, and status breakdown.
+- **Invoices** — Create, view, edit, filter, and delete invoices with dynamic line items, automatic subtotal/tax/total calculation, and status tracking (`draft`, `pending`, `paid`, `overdue`, `cancelled`).
+- **Print & PDF Export** — Clean, print-friendly invoice preview and A4 PDF download (`html2pdf.js`).
+- **Payments** — Record payments against invoices and track payment history.
+- **Customers & Products** — Manage customer contacts (with image upload) and a reusable product catalog.
+- **Companies & Letterhead** — Manage company profiles, logos, taglines, footer/terms, and bank details shown on invoices.
 
----
+### Invoice Print & PDF Output
 
-## 🧰 Tech Stack
+![Invoice Preview](docs/screenshots/invoice-preview.png)
 
-| Layer      | Technology                                              |
-|------------|---------------------------------------------------------|
-| Backend    | [Node.js](https://nodejs.org) + [Express](https://expressjs.com) |
-| Database   | [MySQL](https://www.mysql.com) with [Sequelize](https://sequelize.org) ORM |
-| Auth       | [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) + [bcrypt](https://github.com/kelektiv/node.bcrypt.js) |
-| Migrations | [Sequelize CLI](https://github.com/sequelize/cli)        |
-| Frontend   | Vanilla HTML/CSS/JS with [Tailwind CSS](https://tailwindcss.com) (CDN) |
-| PDF export | [html2pdf.js](https://github.com/eKoopmans/html2pdf.js)  |
-| Environment| [dotenv](https://github.com/motdotla/dotenv)             |
+## Tech Stack
 
-### Why Node.js?
+| Layer | Technology |
+|---|---|
+| Frontend (`invoice-app/`) | Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui + neobrutalism.dev, React Hook Form, Zod |
+| Backend (`src/`) | Node.js, Express, Multer |
+| Database | MySQL, Sequelize ORM, Sequelize CLI |
+| Auth | JSON Web Tokens (`jsonwebtoken`), `bcrypt` |
+| PDF Export | `html2pdf.js` |
 
-Node.js drives the entire stack with a **non-blocking, event-driven, asynchronous** runtime. All API handlers use `async/await` over promises, allowing the server to handle many concurrent requests (db queries, auth checks, etc.) without blocking the event loop — ideal for a data-driven CRUD app like this one.
+## Project Structure
 
----
+```text
+InvoiceFlow/
+├── src/                  # Express API controllers, routes, models, middleware
+├── migrations/           # Sequelize database migrations
+├── public/uploads/       # Uploaded company, customer, and letterhead images
+├── invoice-app/          # Next.js + TypeScript neobrutalism frontend
+├── legacy/               # Archived original HTML/JS frontend
+└── server.js             # Express API entry point (port 3000)
+```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) (v16+)
-- [MySQL](https://www.mysql.com) server running locally
+- Node.js (v20+)
+- MySQL server running locally
 - `npm`
 
 ### 1. Install dependencies
 
+Install backend dependencies at the root, then frontend dependencies inside `invoice-app/`:
+
 ```bash
 npm install
+cd invoice-app
+npm install
+cd ..
 ```
 
-### 2. Configure the environment
+### 2. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -60,7 +70,7 @@ DB_NAME=invoiceflow
 DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_HOST=localhost
-DB_DIALECT=mysql
+JWT_SECRET=your_jwt_secret
 ```
 
 ### 3. Run database migrations
@@ -69,34 +79,27 @@ DB_DIALECT=mysql
 npm run db:migrate
 ```
 
-> This creates the `users`, `companies`, `customers`, `products`, `invoices`, `invoiceItems`, and `payments` tables.
+### 4. Run the application
 
-### 4. Start the server
+Start the Express API backend and the Next.js frontend in two separate terminals:
+
+**Terminal 1 — Backend API (`http://localhost:3000`):**
 
 ```bash
 npm start
 ```
 
-Open your browser and visit **http://localhost:3000** (default port is `3000`).
+**Terminal 2 — Next.js Frontend (`http://localhost:3001`):**
 
----
+```bash
+cd invoice-app
+npm run dev
+```
 
-## 🧪 Planned / Possible Enhancements
+*(For production mode on the frontend, run `npm run build` followed by `npm start` inside `invoice-app/`.)*
 
-- Expense tracking and recurring invoices
-- PDF email delivery to customers
-- Reporting & analytics dashboard
-- Pagination and advanced filtering
-- Docker setup for database + app
+Open **http://localhost:3001** in your browser.
 
----
-
-## 📄 License
+## License
 
 [MIT](LICENSE)
-
----
-
-## 🙋 Support
-
-This is an MVP — feel free to explore, adapt, and learn from it. Contributions and improvement ideas are welcome!

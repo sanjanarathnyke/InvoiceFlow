@@ -8,6 +8,7 @@ import {
   Search,
   MoreHorizontal,
   Eye,
+  Pencil,
   Download,
   Trash2,
   FileText,
@@ -294,6 +295,14 @@ export default function InvoicesPage() {
                                   View Details
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
+                                  onClick={() =>
+                                    router.push(`/invoices/${inv.id}/edit`)
+                                  }
+                                >
+                                  <Pencil className="size-4" />
+                                  Edit Invoice
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
                                   onClick={() => handleDownloadPdf(inv.id)}
                                 >
                                   <Download className="size-4" />
@@ -352,6 +361,15 @@ export default function InvoicesPage() {
                           >
                             <Eye className="size-3.5" />
                             View
+                          </Button>
+                          <Button
+                            variant="neutral"
+                            size="icon-xs"
+                            render={<Link href={`/invoices/${inv.id}/edit`} />}
+                            nativeButton={false}
+                            aria-label="Edit invoice"
+                          >
+                            <Pencil className="size-3.5" />
                           </Button>
                           <Button
                             variant="neutral"
