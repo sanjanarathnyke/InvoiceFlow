@@ -174,9 +174,24 @@ export default function LoginPage() {
           </CardFooter>
         </Card>
 
-        <p className="text-center text-xs font-base text-foreground/60">
-          © {new Date().getFullYear()} InvoiceFlow. All rights reserved.
-        </p>
+        <div className="space-y-1.5 text-center text-xs font-base text-foreground/65">
+          <div className="flex items-center justify-center gap-3">
+            <Link
+              href="/terms"
+              className="font-heading text-foreground/80 underline underline-offset-4 hover:bg-main hover:text-foreground px-1"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <span>·</span>
+            <Link
+              href="/privacy"
+              className="font-heading text-foreground/80 underline underline-offset-4 hover:bg-main hover:text-foreground px-1"
+            >
+              Privacy Policy
+            </Link>
+          </div>
+          <p>© {new Date().getFullYear()} InvoiceFlow. All rights reserved.</p>
+        </div>
       </div>
     </div>
   );

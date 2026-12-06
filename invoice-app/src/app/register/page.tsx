@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { FileSpreadsheet, Loader2, AlertCircle } from "lucide-react";
@@ -18,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -33,6 +34,12 @@ const registerSchema = z.object({
   password: z
     .string()
     .min(6, "Password must be at least 6 characters."),
+  acceptTerms: z
+    .boolean()
+    .refine(
+      (val) => val === true,
+      "Please accept the Terms & Conditions and Privacy Policy."
+    ),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -49,11 +56,12 @@ export default function RegisterPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: "", email: "", password: "", acceptTerms: false },
   });
 
   const onSubmit = async (values: RegisterFormValues) => {
@@ -96,7 +104,11 @@ export default function RegisterPage() {
           </CardHeader>
 
           <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-4"
+            >
               {serverError && (
                 <Alert variant="destructive">
                   <AlertCircle className="size-4" />
@@ -155,6 +167,51 @@ export default function RegisterPage() {
                 {errors.password && (
                   <p className="text-xs font-heading text-red-600">
                     {errors.password.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-1.5 pt-1">
+                <div className="flex items-start gap-2.5">
+                  <Controller
+                    control={control}
+                    name="acceptTerms"
+                    render={({ field }) => (
+                      <Checkbox
+                        id="acceptTerms"
+                        checked={field.value}
+                        onCheckedChange={(checked) =>
+                          field.onChange(Boolean(checked))
+                        }
+                        aria-invalid={!!errors.acceptTerms}
+                        className="mt-0.5"
+                      />
+                    )}
+                  />
+                  <label
+                    htmlFor="acceptTerms"
+                    className="cursor-pointer text-xs leading-relaxed text-foreground/80"
+                  >
+                    I agree to the{" "}
+                    <Link
+                      href="/terms"
+                      className="font-heading text-foreground underline underline-offset-4 hover:bg-main px-0.5"
+                    >
+                      Terms &amp; Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/privacy"
+                      className="font-heading text-foreground underline underline-offset-4 hover:bg-main px-0.5"
+                    >
+                      Privacy Policy
+                    </Link>
+                    .
+                  </label>
+                </div>
+                {errors.acceptTerms && (
+                  <p className="text-xs font-heading text-red-600">
+                    {errors.acceptTerms.message}
                   </p>
                 )}
               </div>

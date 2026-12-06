@@ -51,11 +51,13 @@ function SidebarContent({
 }) {
   const pathname = usePathname();
 
-  const renderGroup = (heading: string, items: NavItem[]) => (
+  const renderGroup = (heading: string | null, items: NavItem[]) => (
     <div className="space-y-1.5">
-      <p className="px-3 text-[11px] font-heading uppercase tracking-wider text-foreground/60">
-        {heading}
-      </p>
+      {heading && (
+        <p className="px-3 text-[11px] font-heading uppercase tracking-wider text-foreground/60">
+          {heading}
+        </p>
+      )}
       {items.map((item) => {
         const Icon = item.icon;
         const active = item.matchPrefix
@@ -101,12 +103,12 @@ function SidebarContent({
 
       {/* Navigation */}
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Sidebar navigation">
-        {renderGroup("Main", MAIN_NAV)}
+        {renderGroup(null, MAIN_NAV)}
         {renderGroup("Management", MANAGEMENT_NAV)}
       </nav>
 
       {/* User Footer */}
-      <div className="border-t-2 border-border p-3">
+      <div className="border-t-2 border-border p-3 space-y-2">
         <div className="flex items-center gap-3 rounded-base border-2 border-border bg-secondary-background p-2.5">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-sm font-heading text-main-foreground">
             {(userName || "U")[0].toUpperCase()}
@@ -127,6 +129,23 @@ function SidebarContent({
           >
             <LogOut className="size-3.5" />
           </Button>
+        </div>
+        <div className="flex items-center justify-center gap-3 text-[11px] font-heading text-foreground/65">
+          <Link
+            href="/terms"
+            onClick={onNavigate}
+            className="hover:text-foreground hover:underline underline-offset-4"
+          >
+            Terms
+          </Link>
+          <span>·</span>
+          <Link
+            href="/privacy"
+            onClick={onNavigate}
+            className="hover:text-foreground hover:underline underline-offset-4"
+          >
+            Privacy
+          </Link>
         </div>
       </div>
     </div>
