@@ -1,14 +1,14 @@
 # InvoiceFlow
 
-A full-stack invoice management web application split cleanly into a **Node.js + Express + MySQL** `backend/` and a **Next.js + TypeScript + neobrutalism.dev** `frontend/`. Manage companies, letterheads, customers, products, invoices, and payments, and export clean client-ready invoice PDFs.
+A full-stack invoice management web application split into a **Node.js + Express + MySQL** `backend/` and a **Next.js + TypeScript + neobrutalism.dev** `frontend/`. Manage companies, letterheads, customers, products, invoices, and payments, and export clean client-ready invoice PDFs.
 
-> **Note:** This project is built for local use and learning purposes and is not hardened for production deployment.
+> **Note:** This project is built for local use and learning purposes and is not hardened for production deployment. See [SECURITY.md](SECURITY.md) for details.
 
 ![InvoiceFlow Dashboard](image.png)
 
 ## Features
 
-- **Authentication** — JWT login and registration with `bcrypt` password hashing.
+- **Authentication** — JWT login and registration with `bcrypt` password hashing, plus public Terms & Conditions (`/terms`) and Privacy Policy (`/privacy`) pages.
 - **Dashboard** — Revenue summary, invoice/customer counts, recent invoices, and status breakdown.
 - **Invoices** — Create, view, edit, filter, and delete invoices with dynamic line items, automatic subtotal/tax/total calculation, and status tracking (`draft`, `pending`, `paid`, `overdue`, `cancelled`).
 - **Print & PDF Export** — Clean, print-friendly invoice preview and A4 PDF download (`html2pdf.js`).
@@ -24,8 +24,8 @@ A full-stack invoice management web application split cleanly into a **Node.js +
 
 | Layer | Technology |
 |---|---|
-| Frontend (`frontend/`) | Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui + neobrutalism.dev, React Hook Form, Zod |
-| Backend (`backend/`) | Node.js, Express, Multer |
+| Frontend ([`frontend/`](frontend/)) | Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui + neobrutalism.dev, React Hook Form, Zod |
+| Backend ([`backend/`](backend/)) | Node.js, Express, Multer |
 | Database | MySQL, Sequelize ORM, Sequelize CLI |
 | Auth | JSON Web Tokens (`jsonwebtoken`), `bcrypt` |
 | PDF Export | `html2pdf.js` |
@@ -45,7 +45,11 @@ InvoiceFlow/
 │   ├── public/
 │   └── next.config.ts
 ├── docs/screenshots/     # Documentation images
-└── legacy/               # Archived original HTML/JS frontend
+├── legacy/               # Archived original HTML/JS frontend
+├── .github/workflows/    # GitHub Actions CI (lint & build)
+├── CONTRIBUTING.md       # Contributor setup & PR guide
+├── SECURITY.md           # Security scope & reporting policy
+└── LICENSE               # MIT License
 ```
 
 ## Getting Started
@@ -116,6 +120,10 @@ npm run dev
 *(For production mode on the frontend, run `npm run build` followed by `npm start` inside `frontend/`.)*
 
 Open **http://localhost:3001** in your browser.
+
+## Contributing
+
+Contributions and bug fixes are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and Pull Request guidelines.
 
 ## License
 
