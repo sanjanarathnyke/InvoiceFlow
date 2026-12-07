@@ -5,18 +5,22 @@ node_modules/
 .env
 .env.local
 .env.*.local
+src/config/config.json
 
 # Logs
 *.log
 npm-debug.log*
 
-# Uploads
+# Uploads (user-uploaded runtime images)
 public/uploads/
+
+# Local agent / editor configs
+.vscode/
+.idea/
+opencode.json
+invoice-app/AGENTS.md
+docs/neobrutalism-migration.md
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Editor
-.vscode/
-.idea/

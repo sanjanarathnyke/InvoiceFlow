@@ -63,7 +63,11 @@ cd ..
 
 ### 2. Configure environment variables
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env` in the project root and fill in your local MySQL credentials:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 DB_NAME=invoiceflow
