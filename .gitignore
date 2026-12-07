@@ -1,24 +1,34 @@
 # Dependencies
-node_modules/
+**/node_modules/
 
-# Environment variables
+# Environment variables & local secrets
 .env
 .env.local
 .env.*.local
-src/config/config.json
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/src/config/config.json
+
+# Build outputs
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/*.tsbuildinfo
 
 # Logs
 *.log
 npm-debug.log*
 
 # Uploads (user-uploaded runtime images)
+backend/public/uploads/
 public/uploads/
 
 # Local agent / editor configs
 .vscode/
 .idea/
 opencode.json
-invoice-app/AGENTS.md
+**/AGENTS.md
 docs/neobrutalism-migration.md
 
 # OS

@@ -1,5 +1,5 @@
 {
-  "name": "invoiceflow",
+  "name": "invoiceflow-backend",
   "version": "1.0.0",
   "description": "Full-stack invoice, customer, product, payment, and letterhead management platform built with Node.js, Express, MySQL, and Next.js.",
   "main": "server.js",

@@ -10,37 +10,41 @@ Thanks for your interest in contributing to InvoiceFlow!
    cd InvoiceFlow
    ```
 
-2. **Install dependencies** for both backend and frontend:
+2. **Install dependencies** in both `backend/` and `frontend/`:
    ```bash
+   cd backend
    npm install
-   cd invoice-app
+
+   cd ../frontend
    npm install
    cd ..
    ```
 
 3. **Configure environment variables**:
-   Copy `.env.example` to `.env` at the project root and fill in your local MySQL credentials:
+   Copy `backend/.env.example` to `backend/.env` and fill in your local MySQL credentials:
    ```bash
+   cd backend
    cp .env.example .env
    ```
 
-4. **Run database migrations**:
+4. **Run database migrations** (inside `backend/`):
    ```bash
+   cd backend
    npm run db:migrate
    ```
 
 5. **Run both servers** (in two terminals):
-   - Backend API (`http://localhost:3000`): `npm start`
-   - Next.js UI (`http://localhost:3001`): `cd invoice-app && npm run dev`
+   - Backend API (`http://localhost:3000`): `cd backend && npm start`
+   - Next.js UI (`http://localhost:3001`): `cd frontend && npm run dev`
 
 ## Submitting Changes
 
 1. Create a descriptive branch (`git checkout -b feat/your-feature` or `fix/your-bugfix`).
 2. Before opening a Pull Request, verify the frontend lints and builds cleanly:
    ```bash
-   cd invoice-app
+   cd frontend
    npm run lint
    npm run build
    ```
-3. Make sure no local `.env` secrets, database credentials, or test `public/uploads/` images are staged.
+3. Make sure no local `backend/.env` secrets, database credentials, or test `backend/public/uploads/` images are staged.
 4. Open a Pull Request describing what changed and how to test it.

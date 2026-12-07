@@ -1,6 +1,6 @@
 # InvoiceFlow
 
-A full-stack invoice management web application built with a **Node.js + Express + MySQL** backend and a **Next.js + TypeScript + neobrutalism.dev** frontend. Manage companies, letterheads, customers, products, invoices, and payments, and export clean client-ready invoice PDFs.
+A full-stack invoice management web application split cleanly into a **Node.js + Express + MySQL** `backend/` and a **Next.js + TypeScript + neobrutalism.dev** `frontend/`. Manage companies, letterheads, customers, products, invoices, and payments, and export clean client-ready invoice PDFs.
 
 > **Note:** This project is built for local use and learning purposes and is not hardened for production deployment.
 
@@ -24,8 +24,8 @@ A full-stack invoice management web application built with a **Node.js + Express
 
 | Layer | Technology |
 |---|---|
-| Frontend (`invoice-app/`) | Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui + neobrutalism.dev, React Hook Form, Zod |
-| Backend (`src/`) | Node.js, Express, Multer |
+| Frontend (`frontend/`) | Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui + neobrutalism.dev, React Hook Form, Zod |
+| Backend (`backend/`) | Node.js, Express, Multer |
 | Database | MySQL, Sequelize ORM, Sequelize CLI |
 | Auth | JSON Web Tokens (`jsonwebtoken`), `bcrypt` |
 | PDF Export | `html2pdf.js` |
@@ -34,12 +34,18 @@ A full-stack invoice management web application built with a **Node.js + Express
 
 ```text
 InvoiceFlow/
-├── src/                  # Express API controllers, routes, models, middleware
-├── migrations/           # Sequelize database migrations
-├── public/uploads/       # Uploaded company, customer, and letterhead images
-├── invoice-app/          # Next.js + TypeScript neobrutalism frontend
-├── legacy/               # Archived original HTML/JS frontend
-└── server.js             # Express API entry point (port 3000)
+├── backend/              # Express API, Sequelize models, migrations, uploads (port 3000)
+│   ├── src/
+│   ├── migrations/
+│   ├── public/uploads/
+│   ├── .env.example
+│   └── server.js
+├── frontend/             # Next.js + TypeScript neobrutalism UI (port 3001)
+│   ├── src/
+│   ├── public/
+│   └── next.config.ts
+├── docs/screenshots/     # Documentation images
+└── legacy/               # Archived original HTML/JS frontend
 ```
 
 ## Getting Started
@@ -52,20 +58,23 @@ InvoiceFlow/
 
 ### 1. Install dependencies
 
-Install backend dependencies at the root, then frontend dependencies inside `invoice-app/`:
+Install dependencies in both `backend/` and `frontend/`:
 
 ```bash
+cd backend
 npm install
-cd invoice-app
+
+cd ../frontend
 npm install
 cd ..
 ```
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env` in the project root and fill in your local MySQL credentials:
+Copy `.env.example` to `.env` inside `backend/` and fill in your local MySQL credentials:
 
 ```bash
+cd backend
 cp .env.example .env
 ```
 
@@ -79,28 +88,32 @@ JWT_SECRET=your_jwt_secret
 
 ### 3. Run database migrations
 
+From inside `backend/`:
+
 ```bash
+cd backend
 npm run db:migrate
 ```
 
 ### 4. Run the application
 
-Start the Express API backend and the Next.js frontend in two separate terminals:
+Start the backend API and the frontend UI in two separate terminals:
 
 **Terminal 1 — Backend API (`http://localhost:3000`):**
 
 ```bash
+cd backend
 npm start
 ```
 
 **Terminal 2 — Next.js Frontend (`http://localhost:3001`):**
 
 ```bash
-cd invoice-app
+cd frontend
 npm run dev
 ```
 
-*(For production mode on the frontend, run `npm run build` followed by `npm start` inside `invoice-app/`.)*
+*(For production mode on the frontend, run `npm run build` followed by `npm start` inside `frontend/`.)*
 
 Open **http://localhost:3001** in your browser.
 

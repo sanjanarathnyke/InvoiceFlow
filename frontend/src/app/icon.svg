@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Neobrutalist yellow badge with crisp black border -->
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="#FFDC58" stroke="#000000" stroke-width="2.5"/>
+  <!-- Invoice document sheet -->
+  <path d="M9.5 7.5H18.5L22.5 11.5V24.5H9.5V7.5Z" fill="#FFFDF7" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Folded corner -->
+  <path d="M18 7.5V12H22.5" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Invoice lines -->
+  <line x1="12.5" y1="15.5" x2="19.5" y2="15.5" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+  <line x1="12.5" y1="19" x2="19.5" y2="19" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+  <line x1="12.5" y1="22" x2="16.5" y2="22" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+</svg>
